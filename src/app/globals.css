@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== Brand — derived from the SODCHUEN 2528 logo mark ===== */
+  --color-brand-50: #eefaf1;
+  --color-brand-100: #d5f2dd;
+  --color-brand-200: #ade4bd;
+  --color-brand-300: #7ad098;
+  --color-brand-400: #47b671;
+  --color-brand-500: #269c54;
+  --color-brand-600: #178143;
+  --color-brand-700: #146736;
+  --color-brand-800: #0f5029;
+  --color-brand-900: #0c3f21;
+  --color-brand-950: #062414;
+
+  /* ===== Ink — charcoal/black from the logo wordmark ===== */
+  --color-ink-0: #ffffff;
+  --color-ink-50: #f6f7f6;
+  --color-ink-100: #e9ebe9;
+  --color-ink-200: #d3d6d3;
+  --color-ink-300: #aeb3af;
+  --color-ink-400: #828983;
+  --color-ink-500: #5f665f;
+  --color-ink-600: #474e47;
+  --color-ink-700: #383e39;
+  --color-ink-800: #242825;
+  --color-ink-900: #17191a;
+  --color-ink-950: #0c0d0e;
+
+  /* ===== Surfaces ===== */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f8f6;
+  --color-surface-sunken: #f1f3ef;
+  --color-border: #e4e7e2;
+  --color-border-strong: #ced3cc;
+
+  /* ===== Semantic ===== */
+  --color-success: #178143;
+  --color-success-bg: #eefaf1;
+  --color-warning: #b3760a;
+  --color-warning-bg: #fdf3e0;
+  --color-error: #c62828;
+  --color-error-bg: #fceceb;
+  --color-info: #1c6fb0;
+  --color-info-bg: #e9f3fb;
+
+  --background: var(--color-surface);
+  --foreground: var(--color-ink-900);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  --shadow-soft: 0 1px 2px rgba(12,15,13,0.04), 0 12px 32px -16px rgba(12,15,13,0.14);
+  --shadow-elevated: 0 8px 24px -8px rgba(12,15,13,0.18), 0 2px 8px -2px rgba(12,15,13,0.10);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+  --color-brand-950: var(--color-brand-950);
+
+  --color-ink-0: var(--color-ink-0);
+  --color-ink-50: var(--color-ink-50);
+  --color-ink-100: var(--color-ink-100);
+  --color-ink-200: var(--color-ink-200);
+  --color-ink-300: var(--color-ink-300);
+  --color-ink-400: var(--color-ink-400);
+  --color-ink-500: var(--color-ink-500);
+  --color-ink-600: var(--color-ink-600);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-800: var(--color-ink-800);
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-950: var(--color-ink-950);
+
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+
+  --font-sans: "Prompt";
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-elevated: var(--shadow-elevated);
+
+  --container-8xl: 96rem;
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.6s ease forwards;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Prompt", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2.5rem; }
+}
+
+@media (min-width: 1280px) {
+  .container-page { padding-inline: 4rem; }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 999px; }
