@@ -12,9 +12,9 @@ export function Logo({ className, dark = false }: { className?: string; dark?: b
       <Image
         src="/brand/logo-full.png"
         alt="สดชื่น 2528"
-        width={34}
-        height={34}
-        className="h-[34px] w-[34px] shrink-0 object-contain"
+        width={54}
+        height={54}
+        className="h-[54px] w-[54px] shrink-0 object-contain"
         priority
       />
       <span className="flex flex-col leading-none">

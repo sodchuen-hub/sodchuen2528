@@ -34,7 +34,6 @@ export const categories: Category[] = [
 ];
 
 export const products: Product[] = [
-
   {
     id: "p01",
     slug: "air-fryer-5-5l",
@@ -106,7 +105,7 @@ export const products: Product[] = [
     id: "p04",
     slug: "vacuum-flask-24h",
     name: "กระติกน้ำสุญญากาศ เก็บความเย็น 24 ชม.",
-    image: "/product/p04.jpg",
+    image: "/product/p03.jpg",
     categorySlug: "kitchen",
     price: 350,
     rating: 4.9,
@@ -138,7 +137,7 @@ export const products: Product[] = [
     id: "p08",
     slug: "screwdriver-set-46pc",
     name: "ชุดไขควงอเนกประสงค์ 46 ชิ้น",
-    image: "/product/p08.jpg",
+    image: "/product/p04.jpg",
     categorySlug: "tools",
     price: 450,
     compareAtPrice: 690,
@@ -171,7 +170,7 @@ export const products: Product[] = [
     id: "p11",
     slug: "spin-mop-360",
     name: "ไม้ถูพื้นหมุน 360 องศา พร้อมถัง",
-    image: "/product/p11.jpeg",
+    image: "/product/p05.jpg",
     categorySlug: "cleaning",
     price: 490,
     compareAtPrice: 690,
@@ -203,7 +202,7 @@ export const products: Product[] = [
     id: "p03",
     slug: "portable-blender-usb",
     name: "เครื่องปั่นน้ำผลไม้พกพา USB",
-    image: "/product/p03.jpg",
+    image: "/product/p06.jpg",
     categorySlug: "appliances",
     price: 390,
     compareAtPrice: 590,
@@ -236,7 +235,7 @@ export const products: Product[] = [
     id: "p05",
     slug: "microfiber-bedding-set-6pc",
     name: "ผ้าปูที่นอนไมโครไฟเบอร์พรีเมียม 6 ชิ้น",
-    image: "/product/p05.jpg",
+    image: "/product/p07.jpg",
     categorySlug: "home-living",
     price: 890,
     compareAtPrice: 1290,
@@ -268,7 +267,7 @@ export const products: Product[] = [
     id: "p06",
     slug: "foldable-multi-rack",
     name: "ราวตากผ้าอเนกประสงค์พับได้",
-    image: "/product/p06.jpeg",
+    image: "/product/p08.jpg",
     categorySlug: "home-living",
     price: 590,
     rating: 4.4,
@@ -298,7 +297,7 @@ export const products: Product[] = [
     id: "p07",
     slug: "storage-cabinet-4-tier",
     name: "ตู้เก็บของอเนกประสงค์ 4 ชั้น",
-    image: "/product/p07.jpg",
+    image: "/product/p09.jpg",
     categorySlug: "home-living",
     price: 1190,
     compareAtPrice: 1590,
@@ -329,7 +328,7 @@ export const products: Product[] = [
     id: "p09",
     slug: "cordless-drill-12v",
     name: "สว่านไร้สาย 12V แบตเตอรี่คู่",
-    image: "/product/p09.jpeg",
+    image: "/product/p10.jpeg",
     categorySlug: "tools",
     price: 1290,
     compareAtPrice: 1790,
@@ -361,7 +360,7 @@ export const products: Product[] = [
     id: "p10",
     slug: "digital-laser-measure",
     name: "เทปวัดระยะเลเซอร์ดิจิทัล",
-    image: "/product/p10.jpeg",
+    image: "/product/p11.jpeg",
     categorySlug: "tools",
     price: 590,
     rating: 4.5,
@@ -421,7 +420,7 @@ export const products: Product[] = [
     id: "p13",
     slug: "portable-usb-fan",
     name: "พัดลมไอเย็นพกพา USB",
-    image: "/product/p13.png",
+    image: "/product/p13.jpg",
     categorySlug: "appliances",
     price: 690,
     compareAtPrice: 990,
@@ -478,7 +477,6 @@ export const products: Product[] = [
       { id: "r1", author: "คุณลลิตา จ.", rating: 5, date: "13 มิ.ย. 2569", title: "ไม้สวยแน่นหนัก", body: "ใช้แล้วชอบมาก หั่นของแล้วรู้สึกมั่นคง ไม่ลื่น", verified: true },
     ],
   },
-
 ];
 
 export function getProductBySlug(slug: string) {
