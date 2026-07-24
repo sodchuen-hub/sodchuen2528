@@ -1,20 +1,24 @@
+import { getLocale } from "next-intl/server";
 import { SectionHeading } from "./section-heading";
 import { Reveal } from "./reveal";
-import { timeline } from "@/lib/content";
+import { timeline, timelineEn } from "@/lib/content";
+import { t } from "@/lib/ui";
 
-export function TimelineSection() {
+export async function TimelineSection() {
+  const locale = await getLocale();
+  const items = locale === "en" ? timelineEn : timeline;
   return (
     <section className="container-page py-20 lg:py-28">
       <SectionHeading
-        eyebrow="เส้นทางของเรา"
-        title="จากห้างหุ้นส่วนเล็ก ๆ สู่บริษัทที่เติบโตอย่างมั่นคง"
+        eyebrow={t(locale, "timeline", "eyebrow")}
+        title={t(locale, "timeline", "title")}
         align="center"
         className="mx-auto"
       />
       <div className="relative mx-auto mt-16 max-w-3xl">
         <div className="absolute left-4 top-2 bottom-2 w-px bg-border sm:left-1/2" />
         <div className="space-y-10">
-          {timeline.map((item, i) => (
+          {items.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.08}>
               <div
                 className={`relative flex flex-col gap-2 pl-12 sm:w-1/2 sm:pl-0 sm:pr-10 ${

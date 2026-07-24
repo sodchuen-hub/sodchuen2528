@@ -1,15 +1,20 @@
 "use client";
 
-import Link from "next/link";
+import { useLocale } from "next-intl";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Truck } from "lucide-react";
-import { heroCopy, company } from "@/lib/content";
+import { heroCopy, heroCopyEn, company } from "@/lib/content";
 import { products } from "@/lib/products";
+import { t, pickText } from "@/lib/ui";
+import { Link } from "@/i18n/navigation";
 import { ProductVisual } from "./product-visual";
 
 const floatCards = [products[0], products[7], products[3], products[10]];
 
 export function Hero() {
+  const locale = useLocale();
+  const copy = locale === "en" ? heroCopyEn : heroCopy;
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-brand-50/60 via-surface to-surface">
       <div
@@ -28,7 +33,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/80 px-4 py-1.5 text-xs font-medium text-ink-600 backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
-            {heroCopy.eyebrow}
+            {copy.eyebrow}
           </motion.div>
 
           <motion.h1
@@ -37,7 +42,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 whitespace-pre-line text-balance text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-ink-900 sm:text-6xl"
           >
-            {heroCopy.title}
+            {copy.title}
           </motion.h1>
 
           <motion.p
@@ -46,7 +51,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-md text-balance text-lg leading-relaxed text-ink-500"
           >
-            {heroCopy.subtitle}
+            {copy.subtitle}
           </motion.p>
 
           <motion.div
@@ -59,14 +64,14 @@ export function Hero() {
               href="/products"
               className="focus-ring group inline-flex h-13 items-center gap-2 rounded-full bg-ink-900 px-7 text-sm font-medium text-white transition-all hover:bg-ink-800"
             >
-              เลือกซื้อสินค้า
+              {t(locale, "hero", "shopNow")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/about"
               className="focus-ring inline-flex h-13 items-center rounded-full border border-border-strong px-7 text-sm font-medium text-ink-800 transition-colors hover:bg-surface-muted"
             >
-              รู้จักเรามากขึ้น
+              {t(locale, "hero", "learnMore")}
             </Link>
           </motion.div>
 
@@ -76,9 +81,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.45 }}
             className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-ink-500"
           >
-            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand-600" /> คัดสรรคุณภาพทุกชิ้น</span>
-            <span className="flex items-center gap-2"><Truck className="h-4 w-4 text-brand-600" /> จัดส่งไว 1-3 วัน</span>
-            <span>{heroCopy.eyebrow.split("·")[1]?.trim() ?? `ตั้งแต่ปี ${company.founded}`}</span>
+            <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-brand-600" /> {t(locale, "hero", "quality")}</span>
+            <span className="flex items-center gap-2"><Truck className="h-4 w-4 text-brand-600" /> {t(locale, "hero", "delivery")}</span>
+            <span>{pickText(locale, `ตั้งแต่ปี ${company.founded}`, "Since 2021")}</span>
           </motion.div>
         </div>
 
@@ -105,13 +110,13 @@ export function Hero() {
 
       <div className="border-y border-border bg-surface-muted/70">
         <div className="container-page flex flex-wrap items-center justify-center gap-x-12 gap-y-3 py-6 text-xs font-medium uppercase tracking-[0.14em] text-ink-400">
-          <span>คัดสรรสินค้าคุณภาพ</span>
+          <span>{t(locale, "hero", "strip1")}</span>
           <span className="hidden sm:inline">•</span>
-          <span>ไลฟ์สดทุกวันบน Facebook &amp; TikTok</span>
+          <span>{t(locale, "hero", "strip2")}</span>
           <span className="hidden sm:inline">•</span>
-          <span>บริการลูกค้าแบบครอบครัว</span>
+          <span>{t(locale, "hero", "strip3")}</span>
           <span className="hidden sm:inline">•</span>
-          <span>จัดส่งทั่วประเทศ</span>
+          <span>{t(locale, "hero", "strip4")}</span>
         </div>
       </div>
     </section>

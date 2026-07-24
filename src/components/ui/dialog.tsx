@@ -3,8 +3,10 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLocale } from "next-intl";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { pickText } from "@/lib/ui";
 
 export function Dialog({
   open,
@@ -19,6 +21,7 @@ export function Dialog({
   className?: string;
   labelledBy?: string;
 }) {
+  const locale = useLocale();
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
 
@@ -61,7 +64,7 @@ export function Dialog({
           >
             <button
               onClick={onClose}
-              aria-label="ปิดหน้าต่าง"
+              aria-label={pickText(locale, "ปิดหน้าต่าง", "Close dialog")}
               className="focus-ring absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface-muted text-ink-600 hover:bg-surface-sunken"
             >
               <X className="h-4 w-4" />

@@ -1,3 +1,6 @@
+"use client";
+
+import * as React from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/lib/icon-map";
@@ -20,7 +23,7 @@ export function ProductVisual({
   iconClassName,
 }: {
   icon: string;
-  /** Path to a real product photo (e.g. "/products/air-fryer-5-5l.jpg"). When provided, this replaces the gradient/icon placeholder. */
+  /** Path to a real product photo (e.g. "/products/p01.jpg"). When provided, this replaces the gradient/icon placeholder. Must be a path served from `public/`, so do NOT include the "/public" prefix. */
   image?: string;
   alt?: string;
   category?: string;
@@ -28,10 +31,16 @@ export function ProductVisual({
   className?: string;
   iconClassName?: string;
 }) {
+  const [failed, setFailed] = React.useState(false);
   const theme = CATEGORY_THEME[category ?? ""] ?? CATEGORY_THEME["home-living"];
   const rotate = [0, 6, -5, 3, -3][seed % 5];
 
-  if (image) {
+  // Reset the failed state if a different image path is passed in (e.g. switching gallery frames).
+  React.useEffect(() => {
+    setFailed(false);
+  }, [image]);
+
+  if (image && !failed) {
     return (
       <div
         className={cn(
@@ -45,6 +54,7 @@ export function ProductVisual({
           fill
           sizes="(min-width: 1024px) 25vw, 50vw"
           className="object-cover"
+          onError={() => setFailed(true)}
         />
       </div>
     );

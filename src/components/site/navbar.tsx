@@ -1,28 +1,32 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t } from "@/lib/ui";
 import { Logo } from "./logo";
+import { LanguageSwitcher } from "./language-switcher";
+import { Link } from "@/i18n/navigation";
 import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 
-const NAV_LINKS = [
-  { href: "/", label: "หน้าแรก" },
-  { href: "/about", label: "เกี่ยวกับเรา" },
-  { href: "/products", label: "สินค้า" },
-  { href: "/contact", label: "ติดต่อเรา" },
-];
-
 export function Navbar() {
   const pathname = usePathname();
+  const locale = useLocale();
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const { count } = useCart();
   const { ids } = useWishlist();
+
+  const NAV_LINKS = [
+    { href: "/", label: t(locale, "common", "home") },
+    { href: "/about", label: t(locale, "common", "about") },
+    { href: "/products", label: t(locale, "common", "products") },
+    { href: "/contact", label: t(locale, "common", "contact") },
+  ];
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -43,11 +47,12 @@ export function Navbar() {
       )}
     >
       <div className="container-page flex h-18 items-center justify-between py-3">
-        <Logo />
+        <Logo href={`/${locale}`} />
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="เมนูหลัก">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={t(locale, "nav", "mainNav")}>
           {NAV_LINKS.map((link) => {
-            const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            const localePrefixed = `/${locale}${link.href === "/" ? "" : link.href}`;
+            const active = link.href === "/" ? pathname === localePrefixed : pathname.startsWith(localePrefixed);
             return (
               <Link
                 key={link.href}
@@ -73,14 +78,14 @@ export function Navbar() {
           <Link
             href="/products"
             className="focus-ring hidden h-10 w-10 items-center justify-center rounded-full text-ink-600 hover:bg-surface-muted sm:flex"
-            aria-label="ค้นหาสินค้า"
+            aria-label={t(locale, "nav", "searchAria")}
           >
             <Search className="h-[18px] w-[18px]" />
           </Link>
           <Link
             href="/products?wishlist=1"
             className="focus-ring relative hidden h-10 w-10 items-center justify-center rounded-full text-ink-600 hover:bg-surface-muted sm:flex"
-            aria-label="สินค้าที่ถูกใจ"
+            aria-label={t(locale, "nav", "wishlistAria")}
           >
             <Heart className="h-[18px] w-[18px]" />
             {ids.length > 0 && (
@@ -92,7 +97,7 @@ export function Navbar() {
           <Link
             href="/cart"
             className="focus-ring relative flex h-10 w-10 items-center justify-center rounded-full text-ink-600 hover:bg-surface-muted"
-            aria-label="ตะกร้าสินค้า"
+            aria-label={t(locale, "nav", "cartAria")}
           >
             <ShoppingBag className="h-[18px] w-[18px]" />
             {count > 0 && (
@@ -101,16 +106,17 @@ export function Navbar() {
               </span>
             )}
           </Link>
+          <LanguageSwitcher className="hidden lg:inline-flex" />
           <Link
             href="/contact"
             className="focus-ring ml-1 hidden rounded-full bg-ink-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-ink-800 lg:inline-flex"
           >
-            ติดต่อเรา
+            {t(locale, "nav", "contactUs")}
           </Link>
           <button
             className="focus-ring flex h-10 w-10 items-center justify-center rounded-full text-ink-700 lg:hidden"
             onClick={() => setMobileOpen(true)}
-            aria-label="เปิดเมนู"
+            aria-label={t(locale, "nav", "openMenu")}
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -135,16 +141,16 @@ export function Navbar() {
               className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col bg-surface p-6 shadow-elevated lg:hidden"
             >
               <div className="mb-8 flex items-center justify-between">
-                <Logo />
+                <Logo href={`/${locale}`} />
                 <button
                   className="focus-ring flex h-10 w-10 items-center justify-center rounded-full text-ink-600 hover:bg-surface-muted"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="ปิดเมนู"
+                  aria-label={t(locale, "nav", "closeMenu")}
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <nav className="flex flex-col gap-1" aria-label="เมนูมือถือ">
+              <nav className="flex flex-col gap-1" aria-label={t(locale, "nav", "mobileNav")}>
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.href}
@@ -155,12 +161,15 @@ export function Navbar() {
                   </Link>
                 ))}
               </nav>
+              <div className="mt-4">
+                <LanguageSwitcher />
+              </div>
               <div className="mt-auto flex flex-col gap-3 border-t border-border pt-6">
                 <Link href="/cart" className="focus-ring flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-ink-800 hover:bg-surface-muted">
-                  <ShoppingBag className="h-4 w-4" /> ตะกร้าสินค้า ({count})
+                  <ShoppingBag className="h-4 w-4" /> {t(locale, "nav", "cartWithCount")} ({count})
                 </Link>
                 <Link href="/contact" className="focus-ring rounded-full bg-ink-900 px-5 py-3 text-center text-sm font-medium text-white">
-                  ติดต่อเรา
+                  {t(locale, "nav", "contactUs")}
                 </Link>
               </div>
             </motion.div>

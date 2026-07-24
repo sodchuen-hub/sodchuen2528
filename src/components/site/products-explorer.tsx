@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { products, categories } from "@/lib/products";
+import { products, categories, categoriesEn, productName, productShortDescription } from "@/lib/products";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Pagination } from "@/components/ui/pagination";
@@ -11,19 +12,22 @@ import { ProductGrid } from "./product-grid";
 import { Icon } from "@/lib/icon-map";
 import { useWishlist } from "@/context/wishlist-context";
 import { cn } from "@/lib/utils";
+import { t, format } from "@/lib/ui";
 
 const PAGE_SIZE = 8;
 
-const SORT_OPTIONS = [
-  { value: "featured", label: "แนะนำ" },
-  { value: "price-asc", label: "ราคา: ต่ำไปสูง" },
-  { value: "price-desc", label: "ราคา: สูงไปต่ำ" },
-  { value: "rating", label: "คะแนนรีวิวสูงสุด" },
-  { value: "newest", label: "มาใหม่" },
-];
-
 export function ProductsExplorer() {
   const searchParams = useSearchParams();
+  const locale = useLocale();
+  const cats = locale === "en" ? categoriesEn : categories;
+
+  const SORT_OPTIONS = [
+    { value: "featured", label: t(locale, "explorer", "sortFeatured") },
+    { value: "price-asc", label: t(locale, "explorer", "sortPriceAsc") },
+    { value: "price-desc", label: t(locale, "explorer", "sortPriceDesc") },
+    { value: "rating", label: t(locale, "explorer", "sortRating") },
+    { value: "newest", label: t(locale, "explorer", "sortNewest") },
+  ];
 
   const [search, setSearch] = React.useState("");
   const [category, setCategory] = React.useState(searchParams.get("category") ?? "all");
@@ -42,7 +46,9 @@ export function ProductsExplorer() {
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(
-        (p) => p.name.toLowerCase().includes(q) || p.shortDescription.toLowerCase().includes(q)
+        (p) =>
+          productName(p, locale).toLowerCase().includes(q) ||
+          productShortDescription(p, locale).toLowerCase().includes(q)
       );
     }
     switch (sort) {
@@ -62,7 +68,7 @@ export function ProductsExplorer() {
         list.sort((a, b) => (b.badges?.includes("best-seller") ? 1 : 0) - (a.badges?.includes("best-seller") ? 1 : 0));
     }
     return list;
-  }, [category, search, sort, showWishlistOnly, wishlistIds]);
+  }, [category, search, sort, showWishlistOnly, wishlistIds, locale]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -70,7 +76,7 @@ export function ProductsExplorer() {
   const FilterPanel = (
     <div className="space-y-8">
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-ink-900">หมวดหมู่สินค้า</h3>
+        <h3 className="mb-3 text-sm font-semibold text-ink-900">{t(locale, "explorer", "categoryTitle")}</h3>
         <ul className="space-y-1">
           <li>
             <button
@@ -80,11 +86,11 @@ export function ProductsExplorer() {
                 category === "all" ? "bg-ink-900 text-white" : "text-ink-600 hover:bg-surface-muted"
               )}
             >
-              สินค้าทั้งหมด
+              {t(locale, "explorer", "allProducts")}
               <span className="text-xs opacity-70">{products.length}</span>
             </button>
           </li>
-          {categories.map((c) => {
+          {cats.map((c) => {
             const count = products.filter((p) => p.categorySlug === c.slug).length;
             return (
               <li key={c.slug}>
@@ -115,7 +121,7 @@ export function ProductsExplorer() {
             showWishlistOnly ? "bg-brand-50 text-brand-700" : "text-ink-600 hover:bg-surface-muted"
           )}
         >
-          เฉพาะรายการที่ถูกใจ
+          {t(locale, "explorer", "wishlistOnly")}
           <span className="text-xs opacity-70">{wishlistIds.length}</span>
         </button>
       </div>
@@ -133,9 +139,9 @@ export function ProductsExplorer() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="ค้นหาสินค้า..."
+              placeholder={t(locale, "explorer", "searchPlaceholder")}
               className="pl-10"
-              aria-label="ค้นหาสินค้า"
+              aria-label={t(locale, "nav", "searchAria")}
             />
           </div>
           <div className="flex items-center gap-3">
@@ -143,9 +149,9 @@ export function ProductsExplorer() {
               onClick={() => setMobileFiltersOpen(true)}
               className="focus-ring flex h-11 items-center gap-2 rounded-xl border border-border-strong px-4 text-sm text-ink-700 lg:hidden"
             >
-              <SlidersHorizontal className="h-4 w-4" /> ตัวกรอง
+              <SlidersHorizontal className="h-4 w-4" /> {t(locale, "explorer", "filterButton")}
             </button>
-            <Select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="เรียงลำดับสินค้า" className="w-48">
+            <Select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={t(locale, "explorer", "filterButton")} className="w-48">
               {SORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
@@ -153,13 +159,13 @@ export function ProductsExplorer() {
           </div>
         </div>
 
-        <p className="mb-6 text-sm text-ink-500">พบสินค้า {filtered.length} รายการ</p>
+        <p className="mb-6 text-sm text-ink-500">{format(t(locale, "explorer", "resultsCount"), { count: filtered.length })}</p>
 
         {paginated.length > 0 ? (
           <ProductGrid products={paginated} className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 xl:grid-cols-4" />
         ) : (
           <div className="rounded-2xl border border-dashed border-border-strong py-24 text-center">
-            <p className="text-ink-500">ไม่พบสินค้าที่ตรงกับเงื่อนไขการค้นหา</p>
+            <p className="text-ink-500">{t(locale, "explorer", "noResults")}</p>
           </div>
         )}
 
@@ -173,8 +179,8 @@ export function ProductsExplorer() {
           <div className="absolute inset-0 bg-ink-950/50" onClick={() => setMobileFiltersOpen(false)} />
           <div className="absolute inset-y-0 left-0 w-full max-w-xs overflow-y-auto bg-surface p-6">
             <div className="mb-6 flex items-center justify-between">
-              <h3 className="font-semibold text-ink-900">ตัวกรองสินค้า</h3>
-              <button onClick={() => setMobileFiltersOpen(false)} aria-label="ปิด" className="focus-ring">
+              <h3 className="font-semibold text-ink-900">{t(locale, "explorer", "filterPanelTitle")}</h3>
+              <button onClick={() => setMobileFiltersOpen(false)} aria-label={t(locale, "explorer", "closeAria")} className="focus-ring">
                 <X className="h-5 w-5" />
               </button>
             </div>

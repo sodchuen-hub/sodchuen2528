@@ -35,6 +35,11 @@ export type Product = {
   stock: number;
   sku: string;
   reviews: Review[];
+  // English translations (optional — falls back to the Thai fields above when missing).
+  nameEn?: string;
+  shortDescriptionEn?: string;
+  descriptionEn?: string[];
+  specsEn?: { label: string; value: string }[];
 };
 
 export type CartItem = {

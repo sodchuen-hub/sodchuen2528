@@ -1,39 +1,44 @@
 import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ContactForm } from "@/components/site/contact-form";
 import { Accordion } from "@/components/ui/accordion";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { Icon } from "@/lib/icon-map";
-import { company, faqs } from "@/lib/content";
+import { company, faqs, faqsEn } from "@/lib/content";
 import { FacebookIcon, InstagramIcon, LineIcon, TiktokIcon } from "@/components/site/social-icons";
+import { t } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "ติดต่อเรา",
   description: "ช่องทางติดต่อสดชื่น2528 โทร อีเมล แผนที่บริษัท และแบบฟอร์มติดต่อทีมงาน",
 };
 
-const infoCards = [
-  { icon: "Phone", label: "โทรศัพท์", value: company.phone, sub: company.mobile },
-  { icon: "Mail", label: "อีเมล", value: company.email, sub: "ตอบกลับภายใน 24 ชม." },
-  { icon: "MapPin", label: "ที่อยู่บริษัท", value: company.addressLine1, sub: company.addressLine2 },
-  { icon: "Clock", label: "เวลาทำการ", value: "จันทร์ - เสาร์ 08:30 - 18:00", sub: "ไลฟ์สดทุกวันบน Facebook/TikTok" },
-];
+export default async function ContactPage() {
+  const locale = await getLocale();
+  const faqItems = locale === "en" ? faqsEn : faqs;
 
-const socials = [
-  { icon: FacebookIcon, label: "Facebook", href: company.socials.facebook },
-  { icon: TiktokIcon, label: "TikTok", href: company.socials.tiktok },
-  { icon: InstagramIcon, label: "Instagram", href: company.socials.instagram },
-  { icon: LineIcon, label: "Line OA", href: company.socials.line },
-];
+  const infoCards = [
+    { icon: "Phone", label: t(locale, "contactPage", "phoneLabel"), value: company.phone, sub: company.mobile },
+    { icon: "Mail", label: t(locale, "contactPage", "emailLabel"), value: company.email, sub: t(locale, "contactPage", "emailSub") },
+    { icon: "MapPin", label: t(locale, "contactPage", "addressLabel"), value: company.addressLine1, sub: company.addressLine2 },
+    { icon: "Clock", label: t(locale, "contactPage", "hoursLabel"), value: t(locale, "contactPage", "hoursValue"), sub: t(locale, "contactPage", "hoursSub") },
+  ];
 
-export default function ContactPage() {
+  const socials = [
+    { icon: FacebookIcon, label: "Facebook", href: company.socials.facebook },
+    { icon: TiktokIcon, label: "TikTok", href: company.socials.tiktok },
+    { icon: InstagramIcon, label: "Instagram", href: company.socials.instagram },
+    { icon: LineIcon, label: "Line OA", href: company.socials.line },
+  ];
+
   return (
     <>
       <section className="container-page py-12 lg:py-16">
-        <Breadcrumb items={[{ label: "หน้าแรก", href: "/" }, { label: "ติดต่อเรา" }]} />
-        <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">ติดต่อเรา</h1>
-        <p className="mt-3 max-w-xl text-ink-500">ทีมงานสดชื่น2528 พร้อมดูแลและตอบทุกคำถามด้วยความจริงใจ</p>
+        <Breadcrumb items={[{ label: t(locale, "common", "home"), href: "/" }, { label: t(locale, "common", "contact") }]} />
+        <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{t(locale, "contactPage", "title")}</h1>
+        <p className="mt-3 max-w-xl text-ink-500">{t(locale, "contactPage", "subtitle")}</p>
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {infoCards.map((c, i) => (
@@ -53,7 +58,7 @@ export default function ContactPage() {
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <div className="h-full">
-              <h2 className="text-lg font-semibold text-ink-900">ส่งข้อความถึงเรา</h2>
+              <h2 className="text-lg font-semibold text-ink-900">{t(locale, "contactPage", "messageTitle")}</h2>
               <div className="mt-5">
                 <ContactForm />
               </div>
@@ -75,13 +80,13 @@ export default function ContactPage() {
                   <div className="flex h-14 w-14 items-center justify-center rounded-full bg-ink-900 text-white shadow-elevated">
                     <Icon name="MapPin" className="h-6 w-6" />
                   </div>
-                  <p className="text-sm font-medium text-ink-900">แผนที่ตัวอย่าง</p>
+                  <p className="text-sm font-medium text-ink-900">{t(locale, "contactPage", "mapPlaceholder")}</p>
                   <p className="max-w-[220px] text-xs text-ink-500">{company.addressLine1} {company.addressLine2}</p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-border bg-surface p-6">
-                <h3 className="text-sm font-semibold text-ink-900">ช่องทางโซเชียลมีเดีย</h3>
+                <h3 className="text-sm font-semibold text-ink-900">{t(locale, "contactPage", "socialTitle")}</h3>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {socials.map((s) => (
                     <a
@@ -103,9 +108,9 @@ export default function ContactPage() {
 
       <section id="faq" className="border-t border-border bg-surface-muted py-20 lg:py-28">
         <div className="container-page">
-          <SectionHeading eyebrow="คำถามที่พบบ่อย" title="มีคำถาม? เรามีคำตอบ" align="center" className="mx-auto" />
+          <SectionHeading eyebrow={t(locale, "contactPage", "faqEyebrow")} title={t(locale, "contactPage", "faqTitle")} align="center" className="mx-auto" />
           <div className="mx-auto mt-12 max-w-2xl">
-            <Accordion items={faqs.map((f) => ({ q: f.q, a: f.a }))} />
+            <Accordion items={faqItems.map((f) => ({ q: f.q, a: f.a }))} />
           </div>
         </div>
       </section>

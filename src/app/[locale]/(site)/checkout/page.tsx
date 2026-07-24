@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,31 +13,33 @@ import { Select } from "@/components/ui/select";
 import { ProductVisual } from "@/components/site/product-visual";
 import { useCart } from "@/context/cart-context";
 import { formatTHB, cn } from "@/lib/utils";
+import { productName } from "@/lib/products";
 import { checkoutSchema, CheckoutFormData, provinces } from "@/lib/checkout-schema";
 import { setPendingOrder } from "@/lib/order-storage";
-
-const DELIVERY_OPTIONS = [
-  { value: "standard", label: "จัดส่งมาตรฐาน", desc: "รับสินค้าใน 2-3 วันทำการ", price: 0, icon: Truck },
-  { value: "express", label: "จัดส่งด่วน", desc: "รับสินค้าใน 24 ชั่วโมง", price: 90, icon: Zap },
-] as const;
-
-const PAYMENT_OPTIONS = [
-  { value: "card", label: "บัตรเครดิต/เดบิต", icon: CreditCard },
-  { value: "qr", label: "พร้อมเพย์ / QR", icon: QrCode },
-  { value: "transfer", label: "โอนเงินผ่านธนาคาร", icon: Landmark },
-] as const;
+import { t } from "@/lib/ui";
 
 const FREE_SHIPPING_THRESHOLD = 1000;
 
 export default function CheckoutPage() {
+  const locale = useLocale();
   const router = useRouter();
   const { lines, subtotal, discount, coupon } = useCart();
+
+  const DELIVERY_OPTIONS = [
+    { value: "standard", label: t(locale, "checkout", "standardDelivery"), desc: t(locale, "checkout", "standardDesc"), price: 0, icon: Truck },
+    { value: "express", label: t(locale, "checkout", "expressDelivery"), desc: t(locale, "checkout", "expressDesc"), price: 90, icon: Zap },
+  ] as const;
+
+  const PAYMENT_OPTIONS = [
+    { value: "card", label: t(locale, "checkout", "payCard"), icon: CreditCard },
+    { value: "qr", label: t(locale, "checkout", "payQr"), icon: QrCode },
+    { value: "transfer", label: t(locale, "checkout", "payTransfer"), icon: Landmark },
+  ] as const;
 
   const {
     register,
     handleSubmit,
     watch,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -67,35 +70,35 @@ export default function CheckoutPage() {
   if (lines.length === 0) {
     return (
       <div className="container-page py-24 text-center">
-        <p className="text-lg font-medium text-ink-900">ไม่มีสินค้าในตะกร้า</p>
-        <p className="mt-2 text-sm text-ink-500">กรุณาเลือกสินค้าก่อนดำเนินการชำระเงิน</p>
-        <Button className="mt-6" onClick={() => router.push("/products")}>เลือกซื้อสินค้า</Button>
+        <p className="text-lg font-medium text-ink-900">{t(locale, "checkout", "emptyCart")}</p>
+        <p className="mt-2 text-sm text-ink-500">{t(locale, "checkout", "emptyCartSubtitle")}</p>
+        <Button className="mt-6" onClick={() => router.push("/products")}>{t(locale, "common", "shopNow")}</Button>
       </div>
     );
   }
 
   return (
     <div className="container-page py-12 lg:py-16">
-      <Breadcrumb items={[{ label: "หน้าแรก", href: "/" }, { label: "ตะกร้าสินค้า", href: "/cart" }, { label: "ชำระเงิน" }]} />
-      <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">ชำระเงิน</h1>
+      <Breadcrumb items={[{ label: t(locale, "common", "home"), href: "/" }, { label: t(locale, "cart", "title"), href: "/cart" }, { label: t(locale, "common", "checkout") }]} />
+      <h1 className="mt-5 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">{t(locale, "checkout", "title")}</h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
         <div className="space-y-10">
           <section>
-            <h2 className="text-lg font-semibold text-ink-900">ข้อมูลผู้สั่งซื้อ</h2>
+            <h2 className="text-lg font-semibold text-ink-900">{t(locale, "checkout", "customerInfo")}</h2>
             <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <Label htmlFor="fullName">ชื่อ-นามสกุล</Label>
-                <Input id="fullName" {...register("fullName")} placeholder="เช่น สมชาย ใจดี" />
+                <Label htmlFor="fullName">{t(locale, "checkout", "fullName")}</Label>
+                <Input id="fullName" {...register("fullName")} placeholder={t(locale, "checkout", "fullNamePlaceholder")} />
                 {errors.fullName && <p className="mt-1.5 text-xs text-error">{errors.fullName.message}</p>}
               </div>
               <div>
-                <Label htmlFor="phone">เบอร์โทรศัพท์</Label>
+                <Label htmlFor="phone">{t(locale, "checkout", "phone")}</Label>
                 <Input id="phone" {...register("phone")} placeholder="0812345678" />
                 {errors.phone && <p className="mt-1.5 text-xs text-error">{errors.phone.message}</p>}
               </div>
               <div className="sm:col-span-2">
-                <Label htmlFor="email">อีเมล</Label>
+                <Label htmlFor="email">{t(locale, "checkout", "email")}</Label>
                 <Input id="email" type="email" {...register("email")} placeholder="you@example.com" />
                 {errors.email && <p className="mt-1.5 text-xs text-error">{errors.email.message}</p>}
               </div>
@@ -103,37 +106,37 @@ export default function CheckoutPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-ink-900">ที่อยู่จัดส่ง</h2>
+            <h2 className="text-lg font-semibold text-ink-900">{t(locale, "checkout", "shippingAddress")}</h2>
             <div className="mt-5 grid grid-cols-1 gap-5">
               <div>
-                <Label htmlFor="address">ที่อยู่</Label>
-                <Textarea id="address" rows={3} {...register("address")} placeholder="บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต" />
+                <Label htmlFor="address">{t(locale, "checkout", "address")}</Label>
+                <Textarea id="address" rows={3} {...register("address")} placeholder={t(locale, "checkout", "addressPlaceholder")} />
                 {errors.address && <p className="mt-1.5 text-xs text-error">{errors.address.message}</p>}
               </div>
               <div className="grid grid-cols-2 gap-5">
                 <div>
-                  <Label htmlFor="province">จังหวัด</Label>
+                  <Label htmlFor="province">{t(locale, "checkout", "province")}</Label>
                   <Select id="province" {...register("province")} defaultValue="">
-                    <option value="" disabled>เลือกจังหวัด</option>
+                    <option value="" disabled>{t(locale, "checkout", "selectProvince")}</option>
                     {provinces.map((p) => <option key={p} value={p}>{p}</option>)}
                   </Select>
                   {errors.province && <p className="mt-1.5 text-xs text-error">{errors.province.message}</p>}
                 </div>
                 <div>
-                  <Label htmlFor="postalCode">รหัสไปรษณีย์</Label>
+                  <Label htmlFor="postalCode">{t(locale, "checkout", "postalCode")}</Label>
                   <Input id="postalCode" {...register("postalCode")} placeholder="10110" />
                   {errors.postalCode && <p className="mt-1.5 text-xs text-error">{errors.postalCode.message}</p>}
                 </div>
               </div>
               <div>
-                <Label htmlFor="note">หมายเหตุถึงผู้จัดส่ง (ถ้ามี)</Label>
-                <Textarea id="note" rows={2} {...register("note")} placeholder="เช่น ฝากไว้ที่ป้อมยาม" />
+                <Label htmlFor="note">{t(locale, "checkout", "noteLabel")}</Label>
+                <Textarea id="note" rows={2} {...register("note")} placeholder={t(locale, "checkout", "notePlaceholder")} />
               </div>
             </div>
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-ink-900">วิธีจัดส่ง</h2>
+            <h2 className="text-lg font-semibold text-ink-900">{t(locale, "checkout", "deliveryMethod")}</h2>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {DELIVERY_OPTIONS.map((opt) => (
                 <label
@@ -148,7 +151,7 @@ export default function CheckoutPage() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium text-ink-900">{opt.label}</span>
-                      <span className="text-sm text-ink-600">{opt.price === 0 ? "รวมในค่าส่ง" : `+${formatTHB(opt.price)}`}</span>
+                      <span className="text-sm text-ink-600">{opt.price === 0 ? t(locale, "checkout", "includedInShipping") : `+${formatTHB(opt.price)}`}</span>
                     </div>
                     <p className="mt-0.5 text-xs text-ink-500">{opt.desc}</p>
                   </div>
@@ -158,7 +161,7 @@ export default function CheckoutPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-ink-900">วิธีชำระเงิน</h2>
+            <h2 className="text-lg font-semibold text-ink-900">{t(locale, "checkout", "paymentMethod")}</h2>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {PAYMENT_OPTIONS.map((opt) => (
                 <label
@@ -174,20 +177,20 @@ export default function CheckoutPage() {
                 </label>
               ))}
             </div>
-            <p className="mt-3 text-xs text-ink-400">* ระบบชำระเงินนี้จำลองขึ้นเพื่อสาธิตการใช้งานเท่านั้น ไม่มีการตัดเงินจริง</p>
+            <p className="mt-3 text-xs text-ink-400">{t(locale, "checkout", "simulatedNote")}</p>
           </section>
         </div>
 
         <div className="h-fit rounded-2xl border border-border bg-surface-muted/60 p-6">
-          <h2 className="text-lg font-semibold text-ink-900">สรุปคำสั่งซื้อ</h2>
+          <h2 className="text-lg font-semibold text-ink-900">{t(locale, "checkout", "orderSummary")}</h2>
           <div className="mt-5 max-h-64 space-y-4 overflow-y-auto pr-1">
             {lines.map(({ product, quantity }) => (
               <div key={product.id} className="flex gap-3">
                 <div className="w-14 shrink-0">
-                  <ProductVisual icon={product.icon} image={product.image} alt={product.name} category={product.categorySlug} />
+                  <ProductVisual icon={product.icon} image={product.image} alt={productName(product, locale)} category={product.categorySlug} />
                 </div>
                 <div className="flex-1">
-                  <p className="line-clamp-2 text-xs font-medium text-ink-900">{product.name}</p>
+                  <p className="line-clamp-2 text-xs font-medium text-ink-900">{productName(product, locale)}</p>
                   <p className="mt-1 text-xs text-ink-400">x{quantity}</p>
                 </div>
                 <p className="shrink-0 text-xs font-medium text-ink-900">{formatTHB(product.price * quantity)}</p>
@@ -196,17 +199,17 @@ export default function CheckoutPage() {
           </div>
 
           <dl className="mt-5 space-y-3 border-t border-border pt-5 text-sm">
-            <div className="flex justify-between text-ink-600"><dt>ราคาสินค้ารวม</dt><dd>{formatTHB(subtotal)}</dd></div>
-            {discount > 0 && <div className="flex justify-between text-brand-700"><dt>ส่วนลด</dt><dd>-{formatTHB(discount)}</dd></div>}
-            <div className="flex justify-between text-ink-600"><dt>ค่าจัดส่ง</dt><dd>{shipping === 0 ? "ฟรี" : formatTHB(shipping)}</dd></div>
+            <div className="flex justify-between text-ink-600"><dt>{t(locale, "checkout", "subtotal")}</dt><dd>{formatTHB(subtotal)}</dd></div>
+            {discount > 0 && <div className="flex justify-between text-brand-700"><dt>{t(locale, "checkout", "discount")}</dt><dd>-{formatTHB(discount)}</dd></div>}
+            <div className="flex justify-between text-ink-600"><dt>{t(locale, "checkout", "shipping")}</dt><dd>{shipping === 0 ? t(locale, "common", "free") : formatTHB(shipping)}</dd></div>
           </dl>
           <div className="mt-5 flex justify-between border-t border-border pt-5">
-            <span className="text-base font-semibold text-ink-900">ยอดชำระทั้งสิ้น</span>
+            <span className="text-base font-semibold text-ink-900">{t(locale, "checkout", "grandTotal")}</span>
             <span className="text-xl font-semibold text-ink-900">{formatTHB(total)}</span>
           </div>
 
           <Button type="submit" size="lg" className="mt-6 w-full" loading={isSubmitting}>
-            ยืนยันคำสั่งซื้อ
+            {t(locale, "checkout", "confirmOrder")}
           </Button>
         </div>
       </form>

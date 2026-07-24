@@ -1,8 +1,11 @@
-import Link from "next/link";
+import { getLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./reveal";
+import { Link } from "@/i18n/navigation";
+import { t } from "@/lib/ui";
 
-export function CtaSection() {
+export async function CtaSection() {
+  const locale = await getLocale();
   return (
     <section className="container-page pb-24">
       <Reveal>
@@ -17,24 +20,24 @@ export function CtaSection() {
           />
           <div className="relative">
             <h2 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              พร้อมเติมความสดชื่นให้บ้านคุณแล้วหรือยัง?
+              {t(locale, "cta", "title")}
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-balance text-brand-50/80">
-              เลือกชมสินค้าคุณภาพกว่า 14 รายการ พร้อมจัดส่งถึงหน้าบ้านคุณวันนี้
+              {t(locale, "cta", "subtitle")}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/products"
                 className="focus-ring group inline-flex h-13 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-ink-900 transition-transform hover:scale-105"
               >
-                เริ่มช้อปเลย
+                {t(locale, "cta", "shopNow")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/contact"
                 className="focus-ring inline-flex h-13 items-center rounded-full border border-white/30 px-7 text-sm font-medium text-white transition-colors hover:bg-white/10"
               >
-                พูดคุยกับทีมงาน
+                {t(locale, "cta", "talkToTeam")}
               </Link>
             </div>
           </div>

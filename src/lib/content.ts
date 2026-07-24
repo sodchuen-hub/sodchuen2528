@@ -64,14 +64,14 @@ export const missions = [
 ];
 
 export const coreValues = [
-  { letter: "S", en: "Smart Work", th: "ทำงานฉลาด ใช้เทคโนโลยีและข้อมูลขับเคลื่อนการขาย" },
-  { letter: "O", en: "Open Mind", th: "เปิดใจเรียนรู้สิ่งใหม่ และรับฟังลูกค้าเสมอ" },
-  { letter: "D", en: "Delight", th: "สร้างความสดชื่น ความสุข และรอยยิ้มให้ลูกค้า" },
-  { letter: "C", en: "Commitment", th: "ทุ่มเทจริงจัง ส่งมอบสินค้าคุณภาพและบริการที่ดีที่สุด" },
-  { letter: "H", en: "Honesty", th: "ซื่อสัตย์ โปร่งใส ขายของด้วยความจริงใจ" },
-  { letter: "U", en: "Unity", th: "ทำงานเป็นทีม สนับสนุนกันและกัน" },
-  { letter: "E", en: "Excellence", th: "มุ่งสู่ความเป็นเลิศในทุกขั้นตอน" },
-  { letter: "N", en: "New Creation", th: "สร้างสรรค์สิ่งใหม่ ไม่หยุดพัฒนา" },
+  { letter: "S", en: "Smart Work", th: "ทำงานฉลาด ใช้เทคโนโลยีและข้อมูลขับเคลื่อนการขาย", descEn: "Work smart, using technology and data to drive sales." },
+  { letter: "O", en: "Open Mind", th: "เปิดใจเรียนรู้สิ่งใหม่ และรับฟังลูกค้าเสมอ", descEn: "Stay open to learning new things and always listen to customers." },
+  { letter: "D", en: "Delight", th: "สร้างความสดชื่น ความสุข และรอยยิ้มให้ลูกค้า", descEn: "Create freshness, happiness, and smiles for customers." },
+  { letter: "C", en: "Commitment", th: "ทุ่มเทจริงจัง ส่งมอบสินค้าคุณภาพและบริการที่ดีที่สุด", descEn: "Work with dedication to deliver quality products and the best service." },
+  { letter: "H", en: "Honesty", th: "ซื่อสัตย์ โปร่งใส ขายของด้วยความจริงใจ", descEn: "Be honest and transparent, selling with sincerity." },
+  { letter: "U", en: "Unity", th: "ทำงานเป็นทีม สนับสนุนกันและกัน", descEn: "Work as a team and support one another." },
+  { letter: "E", en: "Excellence", th: "มุ่งสู่ความเป็นเลิศในทุกขั้นตอน", descEn: "Strive for excellence in every step." },
+  { letter: "N", en: "New Creation", th: "สร้างสรรค์สิ่งใหม่ ไม่หยุดพัฒนา", descEn: "Keep creating and never stop improving." },
 ];
 
 export const timeline = [
@@ -160,5 +160,147 @@ export const faqs = [
   {
     q: "สามารถเปลี่ยน/คืนสินค้าได้หรือไม่",
     a: "เปลี่ยน/คืนสินค้าได้ภายใน 7 วัน กรณีสินค้ามีตำหนิจากการผลิตหรือจัดส่งผิดรายการ",
+  },
+];
+
+// ---------------------------------------------------------------------------
+// English translations (used when the active locale is "en").
+// Kept as sibling exports so existing Thai-only consumers (e.g. the admin
+// dashboard) are unaffected.
+// ---------------------------------------------------------------------------
+
+export const companyTaglineEn = "Fresh shopping, happiness for every home";
+
+export const heroCopyEn = {
+  eyebrow: "SODCHUEN 2528 · Since 2021",
+  title: "Fresh shopping,\nhappiness for every home",
+  subtitle:
+    "We curate quality home essentials and hardware tools, delivered straight to your door with genuine, family-style service.",
+};
+
+export const historyParagraphsEn = [
+  "SODCHUEN 2528 CO., LTD. began with a simple goal: build an online business focused on curating quality products and service. It started as Sodchuen 2528 Limited Partnership on February 17, 2021.",
+  "In the early days we were a small online business with only a handful of products and a team of about 10 people. Through steady investment in product quality, customer service, and systematic operations, the business kept growing.",
+  "As sales, customers, and operations expanded, we converted into “SODCHUEN 2528 CO., LTD.” on October 30, 2024, to support long-term growth and raise our operating standards.",
+  "Today we have over 80 team members across sales, online marketing, customer service, warehousing, and accounting, with a warehouse that stocks hundreds of items so we can serve customers quickly and efficiently.",
+  "We remain committed to honesty, quality, continuous improvement, and putting customers first, while growing steadily and creating value for our customers, employees, partners, and community as we work toward becoming a leading online business in Thailand.",
+];
+
+export const visionEn = {
+  heading: "Vision",
+  statement:
+    "To become a leading online retailer that brings freshness to every home, through quality products, genuine service, and modern marketing innovation.",
+  note: "A fresh, energetic online brand that customers feel good about and trust every time they think of home essentials or hardware tools.",
+};
+
+export const missionsEn = [
+  {
+    title: "Curate quality products",
+    body: "Select products that are both high-quality and good value, so customers get great items at accessible prices.",
+  },
+  {
+    title: "Easy-to-reach sales channels",
+    body: "Grow fun, accessible online sales channels on Facebook and TikTok that create a distinctive shopping experience.",
+  },
+  {
+    title: "A professional livestream team",
+    body: "Level up our livestream hosts to truly understand our products, speak with authority, and close sales with sincerity.",
+  },
+  {
+    title: "Service that feels fresh",
+    body: "Build a customer service system that's responsive, fast to ship, and cares for customers like family.",
+  },
+  {
+    title: "Sustainable growth",
+    body: "Grow sustainably together with our partners, our team, and the surrounding community.",
+  },
+];
+
+export const timelineEn = [
+  {
+    year: "2021",
+    date: "February 17, 2021",
+    title: "Sodchuen 2528 Limited Partnership founded",
+    body: "Started as a small online business with only a handful of products and a team of about 10 people.",
+  },
+  {
+    year: "2021–2024",
+    date: "Along the way",
+    title: "Steady growth",
+    body: "Expanded products, team, and customer base through continuously improving management systems.",
+  },
+  {
+    year: "2024",
+    date: "October 30, 2024",
+    title: "Converted into SODCHUEN 2528 CO., LTD.",
+    body: "Raised operating standards to support long-term growth.",
+  },
+  {
+    year: "Today",
+    date: "2026",
+    title: "An organization of 80+ people",
+    body: "Over 80 team members and a warehouse stocking hundreds of SKUs, ready to serve customers nationwide.",
+  },
+];
+
+export const statsEn = [
+  { label: "Founded", value: "2021" },
+  { label: "Team members", value: "80+" },
+  { label: "Products in stock", value: "Hundreds of SKUs" },
+  { label: "Core departments", value: "6+ teams" },
+];
+
+export const whyChooseUsEn = [
+  {
+    icon: "ShieldCheck",
+    title: "Carefully curated quality",
+    body: "Every item is carefully selected — real value for every baht spent.",
+  },
+  {
+    icon: "Truck",
+    title: "Fast delivery",
+    body: "Hundreds of items in stock and ready to ship, packed carefully and dispatched quickly.",
+  },
+  {
+    icon: "HeartHandshake",
+    title: "Service like family",
+    body: "Our customer service team cares about every question, from before purchase through after-sales.",
+  },
+  {
+    icon: "BadgeCheck",
+    title: "Honest and transparent",
+    body: "We stay true to sincerity in every sale, whether on livestream or on this website.",
+  },
+];
+
+export const departmentsEn = [
+  "Sales",
+  "Online Marketing",
+  "Customer Service",
+  "Warehouse",
+  "Accounting & Finance",
+  "Other Support Teams",
+];
+
+export const faqsEn = [
+  {
+    q: "How can I place an order?",
+    a: "You can order directly through this website, or message SODCHUEN 2528's Facebook / TikTok / Line page — our team is ready to help during business hours.",
+  },
+  {
+    q: "How long does delivery take?",
+    a: "On average, orders are delivered within 1-3 business days after confirmation, depending on the destination area.",
+  },
+  {
+    q: "Is cash on delivery available?",
+    a: "Cash on delivery is available in serviceable areas, in addition to credit card, bank transfer, and QR payment.",
+  },
+  {
+    q: "What if my item is damaged in transit?",
+    a: "Contact our customer service team within 3 days of receiving the item, with photos, so we can process a replacement or refund right away.",
+  },
+  {
+    q: "Can I exchange or return an item?",
+    a: "Exchanges or returns are accepted within 7 days if the item has a manufacturing defect or the wrong item was shipped.",
   },
 ];

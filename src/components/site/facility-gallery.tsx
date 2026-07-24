@@ -1,5 +1,7 @@
+import { getLocale } from "next-intl/server";
 import { Icon } from "@/lib/icon-map";
 import { Reveal } from "./reveal";
+import { t } from "@/lib/ui";
 
 const TILE_THEME = [
   "from-ink-800 to-ink-950",
@@ -10,16 +12,17 @@ const TILE_THEME = [
   "from-brand-800 to-ink-950",
 ];
 
-const items = [
-  { icon: "Building2", label: "สำนักงานใหญ่", desc: "ศูนย์กลางบริหารงานทุกฝ่าย" },
-  { icon: "Warehouse", label: "คลังสินค้า", desc: "รองรับสินค้าหลายร้อย SKU" },
-  { icon: "UsersRound", label: "ทีมงานสดชื่น2528", desc: "บุคลากรกว่า 80 ชีวิต" },
-  { icon: "PackageCheck", label: "แพ็กสินค้าพิถีพิถัน", desc: "ตรวจสอบคุณภาพก่อนส่งทุกชิ้น" },
-  { icon: "Truck", label: "ระบบจัดส่งรวดเร็ว", desc: "กระจายสินค้าทั่วประเทศ" },
-  { icon: "Headset", label: "ทีมบริการลูกค้า", desc: "ตอบไว ดูแลเหมือนครอบครัว" },
-];
+export async function FacilityGallery() {
+  const locale = await getLocale();
+  const items = [
+    { icon: "Building2", label: t(locale, "facility", "hq"), desc: t(locale, "facility", "hqDesc") },
+    { icon: "Warehouse", label: t(locale, "facility", "warehouse"), desc: t(locale, "facility", "warehouseDesc") },
+    { icon: "UsersRound", label: t(locale, "facility", "team"), desc: t(locale, "facility", "teamDesc") },
+    { icon: "PackageCheck", label: t(locale, "facility", "packing"), desc: t(locale, "facility", "packingDesc") },
+    { icon: "Truck", label: t(locale, "facility", "delivery"), desc: t(locale, "facility", "deliveryDesc") },
+    { icon: "Headset", label: t(locale, "facility", "support"), desc: t(locale, "facility", "supportDesc") },
+  ];
 
-export function FacilityGallery() {
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
