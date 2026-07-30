@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
 
-const BASE_URL = "https://www.sodchuen2528.co.th";
+const BASE_URL = "https://www.sodchuen2528shop.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/about", "/products", "/cart", "/contact"].map((path) => ({

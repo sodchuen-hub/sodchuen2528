@@ -12,7 +12,7 @@ import { ToastProvider } from "@/context/toast-context";
 import { company } from "@/lib/content";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sodchuen2528.co.th"),
+  metadataBase: new URL("https://www.sodchuen2528shop.com"),
   title: {
     default: `${company.legalNameTh} | ${company.tagline}`,
     template: `%s | ${company.shortName}`,
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: company.legalNameTh,
     description: company.tagline,
-    url: "https://www.sodchuen2528.co.th",
+    url: "https://www.sodchuen2528shop.com",
     siteName: company.legalNameTh,
     locale: "th_TH",
     type: "website",
