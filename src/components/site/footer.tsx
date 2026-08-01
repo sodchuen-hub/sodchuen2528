@@ -17,6 +17,7 @@ export async function Footer() {
       links: [
         { label: t(locale, "footer", "aboutUs"), href: "/about" },
         { label: t(locale, "footer", "allProducts"), href: "/products" },
+        { label: t(locale, "common", "careers"), href: "/careers" },
         { label: t(locale, "common", "contact"), href: "/contact" },
       ],
     },

@@ -9,11 +9,14 @@ import {
   Package,
   Boxes,
   BarChart3,
+  BriefcaseBusiness,
   Settings,
   ArrowLeft,
+  LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/logo";
+import { logoutAction } from "@/app/admin/login/actions";
 
 const NAV = [
   { href: "/admin", label: "แดชบอร์ด", icon: LayoutDashboard },
@@ -21,6 +24,7 @@ const NAV = [
   { href: "/admin/customers", label: "ลูกค้า", icon: Users },
   { href: "/admin/products", label: "สินค้า", icon: Package },
   { href: "/admin/inventory", label: "คลังสินค้า", icon: Boxes },
+  { href: "/admin/applications", label: "ใบสมัครงาน", icon: BriefcaseBusiness },
   { href: "/admin/analytics", label: "วิเคราะห์ข้อมูล", icon: BarChart3 },
   { href: "/admin/settings", label: "ตั้งค่า", icon: Settings },
 ];
@@ -50,13 +54,21 @@ export function AdminSidebar() {
           );
         })}
       </nav>
-      <div className="border-t border-border p-4">
+      <div className="space-y-1 border-t border-border p-4">
         <Link
           href="/"
           className="focus-ring flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-500 hover:bg-surface-muted"
         >
           <ArrowLeft className="h-4 w-4" /> กลับหน้าเว็บไซต์
         </Link>
+        <form action={logoutAction}>
+          <button
+            type="submit"
+            className="focus-ring flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-500 hover:bg-surface-muted"
+          >
+            <LogOut className="h-4 w-4" /> ออกจากระบบ
+          </button>
+        </form>
       </div>
     </aside>
   );

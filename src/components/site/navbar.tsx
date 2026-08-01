@@ -25,6 +25,7 @@ export function Navbar() {
     { href: "/", label: t(locale, "common", "home") },
     { href: "/about", label: t(locale, "common", "about") },
     { href: "/products", label: t(locale, "common", "products") },
+    { href: "/careers", label: t(locale, "common", "careers") },
     { href: "/contact", label: t(locale, "common", "contact") },
   ];
 

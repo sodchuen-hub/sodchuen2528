@@ -5,3 +5,6 @@ out
 .DS_Store
 .env*.local
 tsconfig.tsbuildinfo
+.vercel
+.env*
+!.env.example
