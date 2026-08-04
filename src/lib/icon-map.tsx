@@ -1,8 +1,110 @@
-import * as Icons from "lucide-react";
 import type { LucideProps } from "lucide-react";
+import {
+  Archive,
+  BadgeCheck,
+  BedDouble,
+  Boxes,
+  Building2,
+  Calculator,
+  Camera,
+  ChefHat,
+  CircleCheck,
+  Clock,
+  Clock3,
+  CookingPot,
+  CupSoda,
+  DollarSign,
+  Drill,
+  Fan,
+  GlassWater,
+  GraduationCap,
+  Headset,
+  HeartHandshake,
+  Home,
+  Mail,
+  MapPin,
+  Megaphone,
+  PackageCheck,
+  PackageSearch,
+  Phone,
+  Plug,
+  Receipt,
+  RotateCcw,
+  Ruler,
+  ShieldCheck,
+  Shirt,
+  ShoppingCart,
+  Sparkles,
+  SprayCan,
+  TrendingUp,
+  Truck,
+  Users,
+  UsersRound,
+  Utensils,
+  UtensilsCrossed,
+  Video,
+  Warehouse,
+  Wrench,
+} from "lucide-react";
+
+/**
+ * ไอคอนที่อ้างถึงด้วยชื่อ (สตริง) จากไฟล์ข้อมูลใน src/lib
+ *
+ * ต้อง import ทีละตัวแบบนี้เท่านั้น — เคยใช้ `import * as Icons from "lucide-react"`
+ * ซึ่งลากไอคอนทั้งไลบรารีเข้าไปในทุกหน้า ทำให้บันเดิลใหญ่เกินลิมิตของ Cloudflare Workers
+ *
+ * เพิ่มไอคอนใหม่: import ด้านบน แล้วใส่ชื่อลงใน ICONS ด้วย
+ */
+const ICONS: Record<string, React.ComponentType<LucideProps>> = {
+  Archive,
+  BadgeCheck,
+  BedDouble,
+  Boxes,
+  Building2,
+  Calculator,
+  Camera,
+  ChefHat,
+  CircleCheck,
+  Clock,
+  Clock3,
+  CookingPot,
+  CupSoda,
+  DollarSign,
+  Drill,
+  Fan,
+  GlassWater,
+  GraduationCap,
+  Headset,
+  HeartHandshake,
+  Home,
+  Mail,
+  MapPin,
+  Megaphone,
+  PackageCheck,
+  PackageSearch,
+  Phone,
+  Plug,
+  Receipt,
+  RotateCcw,
+  Ruler,
+  ShieldCheck,
+  Shirt,
+  ShoppingCart,
+  Sparkles,
+  SprayCan,
+  TrendingUp,
+  Truck,
+  Users,
+  UsersRound,
+  Utensils,
+  UtensilsCrossed,
+  Video,
+  Warehouse,
+  Wrench,
+};
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {
-  const Cmp = (Icons as unknown as Record<string, React.ComponentType<LucideProps>>)[name];
+  const Cmp = ICONS[name];
   if (!Cmp) return null;
   return <Cmp {...props} />;
 }

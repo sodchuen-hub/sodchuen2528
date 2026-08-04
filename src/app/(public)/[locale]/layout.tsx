@@ -39,6 +39,9 @@ export const metadata: Metadata = {
     siteName: company.legalNameTh,
     locale: "th_TH",
     type: "website",
+    // ประกาศตรง ๆ แทนการใช้ไฟล์ opengraph-image.png ใน route segment
+    // เพราะ segment นี้เป็น [locale] แบบ dynamic ทำให้ Next สร้าง URL เป็น /-/... ซึ่งไม่ใช่ URL จริง
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: company.legalNameTh }],
   },
   robots: { index: true, follow: true },
 };
