@@ -26,8 +26,9 @@ export async function Footer() {
       links: [
         { label: t(locale, "footer", "faq"), href: "/contact#faq" },
         { label: t(locale, "footer", "trackOrder"), href: "/cart" },
-        { label: t(locale, "footer", "shippingPolicy"), href: "/contact" },
-        { label: t(locale, "footer", "returns"), href: "/contact" },
+        { label: t(locale, "footer", "shippingPolicy"), href: "/shipping" },
+        { label: t(locale, "footer", "returns"), href: "/returns" },
+        { label: t(locale, "footer", "privacy"), href: "/privacy" },
       ],
     },
     {

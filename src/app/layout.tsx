@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
 import "@fontsource/prompt/300.css";
 import "@fontsource/prompt/400.css";
 import "@fontsource/prompt/500.css";
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <CartProvider>{children}</CartProvider>
           </WishlistProvider>
         </ToastProvider>
+        <Analytics />
       </body>
     </html>
   );

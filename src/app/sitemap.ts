@@ -5,7 +5,17 @@ import { jobs } from "@/lib/jobs";
 const BASE_URL = "https://www.sodchuen2528shop.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/products", "/cart", "/contact", "/careers"].map((path) => ({
+  const staticRoutes = [
+    "",
+    "/about",
+    "/products",
+    "/cart",
+    "/contact",
+    "/careers",
+    "/privacy",
+    "/shipping",
+    "/returns",
+  ].map((path) => ({
     url: `${BASE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

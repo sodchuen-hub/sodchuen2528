@@ -1,8 +1,11 @@
 import { z } from "zod";
 
-/** Resume constraints — enforced in the form, not on a server (the site has no backend). */
-export const RESUME_MAX_BYTES = 5 * 1024 * 1024; // 5 MB accepted
-export const RESUME_EMBED_MAX_BYTES = 2 * 1024 * 1024; // above this we keep metadata only
+/**
+ * Resume constraints — enforced both in the form and in /api/applications.
+ * 3 MB keeps the whole multipart request comfortably under Vercel's ~4.5 MB body limit.
+ */
+export const RESUME_MAX_BYTES = 3 * 1024 * 1024; // 3 MB accepted
+export const RESUME_EMBED_MAX_BYTES = 2 * 1024 * 1024; // above this the browser copy keeps metadata only
 export const RESUME_ACCEPT = "application/pdf";
 
 export const EDUCATION_LEVELS = ["high-school", "vocational", "diploma", "bachelor", "postgraduate", "other"] as const;

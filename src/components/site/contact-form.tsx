@@ -4,7 +4,7 @@ import * as React from "react";
 import { useLocale } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -14,6 +14,7 @@ import { t } from "@/lib/ui";
 export function ContactForm() {
   const locale = useLocale();
   const [sent, setSent] = React.useState(false);
+  const [sendError, setSendError] = React.useState<string | null>(null);
   const {
     register,
     handleSubmit,
@@ -28,11 +29,30 @@ export function ContactForm() {
     { value: "other", label: t(locale, "contactForm", "topicOther") },
   ];
 
-  const onSubmit = async () => {
-    await new Promise((r) => setTimeout(r, 900));
+  const onSubmit = async (data: ContactFormData) => {
+    setSendError(null);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) {
+        setSendError(
+          response.status === 429
+            ? t(locale, "contactForm", "sendErrorRateLimited")
+            : t(locale, "contactForm", "sendError")
+        );
+        return;
+      }
+    } catch {
+      setSendError(t(locale, "contactForm", "sendError"));
+      return;
+    }
+
     setSent(true);
     reset();
-    setTimeout(() => setSent(false), 4000);
+    setTimeout(() => setSent(false), 6000);
   };
 
   return (
@@ -71,6 +91,11 @@ export function ContactForm() {
       {sent && (
         <p className="flex items-center gap-2 text-sm font-medium text-success">
           <CheckCircle2 className="h-4 w-4" /> {t(locale, "contactForm", "sent")}
+        </p>
+      )}
+      {sendError && (
+        <p role="alert" className="flex items-start gap-2 text-sm font-medium text-error">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {sendError}
         </p>
       )}
     </form>

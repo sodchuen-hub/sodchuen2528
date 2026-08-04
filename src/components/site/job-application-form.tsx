@@ -4,7 +4,7 @@ import * as React from "react";
 import { useLocale } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, FileText, Info, Paperclip, Upload, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileText, Info, Paperclip, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -26,6 +26,7 @@ import {
   generateApplicationId,
   readFileAsDataUrl,
 } from "@/lib/application-storage";
+import { Link } from "@/i18n/navigation";
 import { getJobTitleTh, jobs } from "@/lib/jobs";
 import { ApplicationResume } from "@/lib/types";
 import { t } from "@/lib/ui";
@@ -36,6 +37,7 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
   const [resume, setResume] = React.useState<File | null>(null);
   const [resumeError, setResumeError] = React.useState<string | null>(null);
   const [submittedId, setSubmittedId] = React.useState<string | null>(null);
+  const [sendError, setSendError] = React.useState<string | null>(null);
 
   const {
     register,
@@ -86,6 +88,41 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
       setResumeError(t(locale, "applyForm", "resumeRequired"));
       return;
     }
+    setSendError(null);
+
+    const applicationId = generateApplicationId();
+
+    // ส่งใบสมัครถึงฝ่ายบุคคลก่อน ถ้าอีเมลไม่ออก ก็ไม่ควรบอกผู้สมัครว่าส่งสำเร็จ
+    const payload = new FormData();
+    payload.set("applicationId", applicationId);
+    payload.set("jobSlug", data.jobSlug);
+    payload.set("fullName", data.fullName);
+    payload.set("email", data.email);
+    payload.set("phone", data.phone);
+    payload.set("province", data.province);
+    payload.set("education", data.education);
+    payload.set("experience", data.experience);
+    payload.set("expectedSalary", data.expectedSalary);
+    payload.set("availableFrom", data.availableFrom);
+    payload.set("portfolio", data.portfolio ?? "");
+    payload.set("coverLetter", data.coverLetter);
+    payload.set("consent", String(data.consent));
+    payload.set("resume", resume);
+
+    try {
+      const response = await fetch("/api/applications", { method: "POST", body: payload });
+      if (!response.ok) {
+        setSendError(
+          response.status === 429
+            ? t(locale, "applyForm", "sendErrorRateLimited")
+            : t(locale, "applyForm", "sendErrorBody")
+        );
+        return;
+      }
+    } catch {
+      setSendError(t(locale, "applyForm", "sendErrorBody"));
+      return;
+    }
 
     // Files above the embed limit would blow past the localStorage quota, so we
     // keep only their metadata. Anything smaller is stored inline as a data URL
@@ -100,7 +137,7 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
     }
 
     const saved = addApplication({
-      id: generateApplicationId(),
+      id: applicationId,
       jobSlug: data.jobSlug,
       jobTitle: getJobTitleTh(data.jobSlug),
       fullName: data.fullName,
@@ -300,7 +337,12 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
             {...register("consent")}
             className="focus-ring mt-0.5 h-4 w-4 shrink-0 rounded border-border-strong accent-brand-600"
           />
-          <span>{t(locale, "applyForm", "consent")}</span>
+          <span>
+            {t(locale, "applyForm", "consent")}{" "}
+            <Link href="/privacy" className="focus-ring font-medium text-brand-700 underline underline-offset-2">
+              {t(locale, "applyForm", "consentPolicyLink")}
+            </Link>
+          </span>
         </label>
         {errors.consent && <p className="mt-1.5 text-xs text-error">{errors.consent.message}</p>}
       </div>
@@ -309,6 +351,17 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         {t(locale, "applyForm", "demoNote")}
       </p>
+
+      {sendError && (
+        <div role="alert" className="flex items-start gap-3 rounded-xl bg-error-bg px-4 py-3.5 text-sm leading-relaxed text-error">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            <span className="font-medium">{t(locale, "applyForm", "sendErrorTitle")}</span>
+            <br />
+            {sendError}
+          </span>
+        </div>
+      )}
 
       <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>
         <Paperclip className="h-4 w-4" />
