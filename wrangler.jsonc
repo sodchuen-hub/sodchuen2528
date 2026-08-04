@@ -10,8 +10,21 @@
   },
   "observability": {
     "enabled": true
+  },
+
+  // ค่าที่ไม่ใช่ความลับ ใส่ตรงนี้ได้เลย
+  "vars": {
+    // กล่องจดหมายที่รับข้อความจากฟอร์มติดต่อและใบสมัครงาน
+    "MAIL_TO": "sodchuenhr01@gmail.com"
+
+    // เปิดบรรทัดนี้หลังยืนยันโดเมน sodchuen2528shop.com ใน Resend เรียบร้อยแล้ว
+    // ก่อนหน้านั้นระบบจะส่งจาก onboarding@resend.dev ซึ่ง Resend อนุญาตให้ส่งได้
+    // เฉพาะไปยังอีเมลเจ้าของบัญชีเท่านั้น
+    // "MAIL_FROM": "SODCHUEN 2528 <no-reply@sodchuen2528shop.com>"
   }
-  // ตัวแปรลับ (ADMIN_PASSWORD, RESEND_API_KEY ฯลฯ) ตั้งด้วย `npx wrangler secret put <ชื่อ>`
-  // หรือใน Cloudflare Dashboard → Workers & Pages → sodchuen2528 → Settings → Variables
+
+  // ตัวแปรลับ (ADMIN_PASSWORD, ADMIN_SESSION_SECRET, RESEND_API_KEY)
+  // ตั้งด้วย `npx wrangler secret put <ชื่อ>` หรือใน Cloudflare Dashboard →
+  // Workers & Pages → sodchuen2528 → Settings → Variables and Secrets
   // อย่าเขียนค่าจริงลงไฟล์นี้ เพราะไฟล์นี้ถูก commit ขึ้น git
 }

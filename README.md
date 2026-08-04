@@ -106,19 +106,21 @@ npm run cf:preview          # ทดสอบบน Workers runtime ที่เ
 npm run cf:deploy           # ขึ้น production
 ```
 
-ตัวแปรลับตั้งด้วย `npx wrangler secret put <ชื่อ>` (หรือใน Cloudflare Dashboard →
-Workers & Pages → sodchuen2528 → Settings → Variables and Secrets):
+### ตัวแปรลับ (3 ตัว)
 
-```
-ADMIN_PASSWORD
-ADMIN_SESSION_SECRET
-RESEND_API_KEY
-MAIL_FROM
-MAIL_TO
-NEXT_PUBLIC_CF_BEACON_TOKEN   # ต้องตั้งตอน build ไม่ใช่ secret — ใส่ใน .env.local หรือ vars
-```
+ตั้งด้วย `npx wrangler secret put <ชื่อ>` หรือใน Cloudflare Dashboard →
+Workers & Pages → sodchuen2528 → Settings → Variables and Secrets
 
-ตอนพัฒนา ค่าเหล่านี้อ่านจาก `.dev.vars` (ไม่ถูก commit)
+| ตัวแปร | ที่มา |
+| --- | --- |
+| `ADMIN_PASSWORD` | ตั้งเอง — รหัสสำหรับเข้า `/admin` |
+| `ADMIN_SESSION_SECRET` | สุ่ม: `openssl rand -base64 32 \| npx wrangler secret put ADMIN_SESSION_SECRET` |
+| `RESEND_API_KEY` | resend.com → API Keys → Create API Key |
+
+ส่วน `MAIL_TO` / `MAIL_FROM` ไม่ใช่ความลับ อยู่ใน `vars` ของ `wrangler.jsonc` แล้ว
+และ `NEXT_PUBLIC_CF_BEACON_TOKEN` ต้องมีตั้งแต่ตอน build จึงใส่ใน `.env.local` ไม่ใช่ secret
+
+ตอนพัฒนา ค่าทั้งหมดอ่านจาก `.dev.vars` (ไม่ถูก commit)
 
 ### ทำไมทุกหน้าฝั่งลูกค้าถึงต้องเป็น static
 
