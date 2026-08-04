@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sodchuen2528",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-23",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // ตัวแปรลับ (ADMIN_PASSWORD, RESEND_API_KEY ฯลฯ) ตั้งด้วย `npx wrangler secret put <ชื่อ>`
+  // หรือใน Cloudflare Dashboard → Workers & Pages → sodchuen2528 → Settings → Variables
+  // อย่าเขียนค่าจริงลงไฟล์นี้ เพราะไฟล์นี้ถูก commit ขึ้น git
+}

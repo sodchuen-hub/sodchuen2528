@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -18,8 +18,9 @@ export const metadata: Metadata = {
   description: "ประวัติความเป็นมา วิสัยทัศน์ พันธกิจ และค่านิยมองค์กรของบริษัท สดชื่น2528 จำกัด",
 };
 
-export default async function AboutPage() {
-  const locale = await getLocale();
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const paragraphs = locale === "en" ? historyParagraphsEn : historyParagraphs;
   const depts = locale === "en" ? departmentsEn : departments;
   const statItems = locale === "en" ? statsEn : stats;

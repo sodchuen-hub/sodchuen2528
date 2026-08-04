@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ProductDetailView } from "@/components/site/product-detail-view";
 import { ProductGrid } from "@/components/site/product-grid";
@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ProductDetailPage({ params }: { params: Params }) {
-  const { slug } = await params;
-  const locale = await getLocale();
+  const { slug, locale } = await params;
+  setRequestLocale(locale);
   const product = getProductBySlug(slug);
   if (!product) notFound();
 

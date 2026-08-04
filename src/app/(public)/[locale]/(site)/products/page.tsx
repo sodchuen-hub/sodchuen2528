@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ProductsExplorer } from "@/components/site/products-explorer";
 import { t } from "@/lib/ui";
@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   description: "เลือกซื้อของใช้ในบ้านและเครื่องมือช่างคุณภาพจากสดชื่น2528 ค้นหา กรอง และเรียงลำดับสินค้าได้ตามต้องการ",
 };
 
-export default async function ProductsPage() {
-  const locale = await getLocale();
+export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <section className="container-page py-12 lg:py-16">
       <Breadcrumb items={[{ label: t(locale, "common", "home"), href: "/" }, { label: t(locale, "common", "products") }]} />

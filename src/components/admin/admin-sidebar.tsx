@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/site/logo";
-import { logoutAction } from "@/app/admin/login/actions";
+import { logoutAction } from "@/app/(admin)/admin/login/actions";
 
 const NAV = [
   { href: "/admin", label: "แดชบอร์ด", icon: LayoutDashboard },

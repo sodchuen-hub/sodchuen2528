@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Gift, MapPin, Users, Wallet } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function JobDetailPage({ params }: { params: Params }) {
-  const { slug } = await params;
-  const locale = await getLocale();
+  const { slug, locale } = await params;
+  setRequestLocale(locale);
   const found = getJob(slug);
   if (!found) notFound();
 

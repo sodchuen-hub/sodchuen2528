@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ContactForm } from "@/components/site/contact-form";
 import { Accordion } from "@/components/ui/accordion";
@@ -15,8 +15,9 @@ export const metadata: Metadata = {
   description: "ช่องทางติดต่อสดชื่น2528 โทร อีเมล แผนที่บริษัท และแบบฟอร์มติดต่อทีมงาน",
 };
 
-export default async function ContactPage() {
-  const locale = await getLocale();
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const faqItems = locale === "en" ? faqsEn : faqs;
 
   const infoCards = [

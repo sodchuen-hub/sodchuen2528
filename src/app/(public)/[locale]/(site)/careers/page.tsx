@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, Mail } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -10,16 +10,17 @@ import { company } from "@/lib/content";
 import { jobs, localizeJob, totalOpenings } from "@/lib/jobs";
 import { t } from "@/lib/ui";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
   return {
     title: t(locale, "careersPage", "metaTitle"),
     description: t(locale, "careersPage", "metaDescription"),
   };
 }
 
-export default async function CareersPage() {
-  const locale = await getLocale();
+export default async function CareersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const localized = jobs.map((job) => localizeJob(job, locale));
 
   const stats = [

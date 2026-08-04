@@ -8,3 +8,8 @@ tsconfig.tsbuildinfo
 .vercel
 .env*
 !.env.example
+
+# OpenNext / Cloudflare
+.open-next
+.wrangler
+.dev.vars

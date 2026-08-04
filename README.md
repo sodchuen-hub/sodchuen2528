@@ -17,9 +17,11 @@ npm run dev
 ### คำสั่งอื่น ๆ
 
 ```bash
-npm run build   # สร้างไฟล์ production
-npm run start   # รัน production server (ต้อง build ก่อน)
-npm run lint    # ตรวจสอบโค้ดด้วย ESLint
+npm run build      # สร้างไฟล์ production
+npm run start      # รัน production server (ต้อง build ก่อน)
+npm run lint       # ตรวจสอบโค้ดด้วย ESLint
+npm run cf:preview # build แล้วรันบน Cloudflare Workers runtime จริงที่ localhost:8788
+npm run cf:deploy  # build แล้ว deploy ขึ้น Cloudflare Workers
 ```
 
 ## โครงสร้างเว็บไซต์
@@ -92,6 +94,46 @@ MAIL_TO=sodchuenhr01@gmail.com
 
 ทั้งสอง endpoint มีตัวจำกัดจำนวนคำขอต่อ IP อย่างง่าย (ติดต่อเรา 5 ครั้ง/10 นาที, ใบสมัครงาน 5 ครั้ง/30 นาที)
 เก็บใน memory ของแต่ละ instance จึงเป็นการกันแบบหลวม ๆ ไม่ใช่ระบบป้องกันเต็มรูปแบบ
+
+## Deploy บน Cloudflare Workers
+
+เว็บนี้รันบน Cloudflare Workers ผ่าน [OpenNext](https://opennext.js.org/cloudflare)
+(`wrangler.jsonc` + `open-next.config.ts`)
+
+```bash
+npx wrangler login          # ครั้งแรกครั้งเดียว
+npm run cf:preview          # ทดสอบบน Workers runtime ที่เครื่องตัวเองก่อน
+npm run cf:deploy           # ขึ้น production
+```
+
+ตัวแปรลับตั้งด้วย `npx wrangler secret put <ชื่อ>` (หรือใน Cloudflare Dashboard →
+Workers & Pages → sodchuen2528 → Settings → Variables and Secrets):
+
+```
+ADMIN_PASSWORD
+ADMIN_SESSION_SECRET
+RESEND_API_KEY
+MAIL_FROM
+MAIL_TO
+NEXT_PUBLIC_CF_BEACON_TOKEN   # ต้องตั้งตอน build ไม่ใช่ secret — ใส่ใน .env.local หรือ vars
+```
+
+ตอนพัฒนา ค่าเหล่านี้อ่านจาก `.dev.vars` (ไม่ถูก commit)
+
+### ทำไมทุกหน้าฝั่งลูกค้าถึงต้องเป็น static
+
+Workers แผนฟรีให้ CPU แค่ **10 ms ต่อ request** ซึ่ง Next.js ที่ render สดมักใช้เกิน
+ทุกหน้าใต้ `/[locale]` จึงถูก prerender เป็น HTML ตั้งแต่ตอน build (`●` SSG ในผลลัพธ์ `next build`)
+โดยรับ `locale` จาก `params` แล้วเรียก `setRequestLocale(locale)` — **ห้ามใช้ `getLocale()`
+ในหน้าเหล่านี้** เพราะจะทำให้ทั้งหน้ากลับไปเป็น dynamic
+
+เหลือแค่ `/admin/*` (ต้องเช็กเซสชัน) กับ `/api/*` (ส่งอีเมล) ที่ยัง render สด ซึ่งมีทราฟฟิกน้อยมาก
+
+### สถิติผู้เข้าชม
+
+ใช้ Cloudflare Web Analytics (ฟรี ไม่จำกัด ไม่ใช้คุกกี้) เอา token จาก Cloudflare Dashboard →
+Analytics & Logs → Web Analytics แล้วตั้ง `NEXT_PUBLIC_CF_BEACON_TOKEN`
+ถ้าไม่ตั้ง คอมโพเนนต์ `WebAnalytics` จะไม่ render อะไรเลย
 
 ## หมายเหตุสำคัญ
 

@@ -6,9 +6,13 @@ import { VisionMission } from "@/components/site/vision-mission";
 import { ValuesGrid } from "@/components/site/values-grid";
 import { TimelineSection } from "@/components/site/timeline-section";
 import { CtaSection } from "@/components/site/cta-section";
+import { setRequestLocale } from "next-intl/server";
 import { company } from "@/lib/content";
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
