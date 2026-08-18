@@ -15,7 +15,7 @@
   // ค่าที่ไม่ใช่ความลับ ใส่ตรงนี้ได้เลย
   "vars": {
     // กล่องจดหมายที่รับข้อความจากฟอร์มติดต่อและใบสมัครงาน
-    "MAIL_TO": "sodchuenhr01@gmail.com"
+    "MAIL_TO": "sd.sodchuenhr01@gmail.com"
 
     // เปิดบรรทัดนี้หลังยืนยันโดเมน sodchuen2528shop.com ใน Resend เรียบร้อยแล้ว
     // ก่อนหน้านั้นระบบจะส่งจาก onboarding@resend.dev ซึ่ง Resend อนุญาตให้ส่งได้

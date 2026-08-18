@@ -7,7 +7,7 @@ export const company = {
   incorporated: 2567,
   phone: "061-718-1966",
   mobile: "082-741-3019",
-  email: "sodchuenhr01@gmail.com",
+  email: "sd.sodchuenhr01@gmail.com",
   addressLine1: "18/91 ถนนวิสุทธิ์กษัตริย์ ตำบลในเมือง",
   addressLine2: "อำเภอเมืองพิษณุโลก จังหวัดพิษณุโลก 65000",
   socials: {

@@ -83,7 +83,7 @@ Route Handler ที่ `/api/contact` และ `/api/applications`
 ```bash
 RESEND_API_KEY=re_xxxxxxxx
 MAIL_FROM=SODCHUEN 2528 <no-reply@sodchuen2528shop.com>
-MAIL_TO=sodchuenhr01@gmail.com
+MAIL_TO=sd.sodchuenhr01@gmail.com
 ```
 
 5. Redeploy หนึ่งครั้ง
