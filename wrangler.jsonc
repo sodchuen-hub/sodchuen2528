@@ -12,6 +12,13 @@
     "enabled": true
   },
 
+  // โดเมนจริงของเว็บ — Cloudflare จะสร้าง DNS record และออกใบรับรอง SSL ให้เอง
+  // apex ถูก redirect ไป www ด้วย middleware (src/middleware.ts)
+  "routes": [
+    { "pattern": "www.sodchuen2528shop.com", "custom_domain": true },
+    { "pattern": "sodchuen2528shop.com", "custom_domain": true }
+  ],
+
   // ค่าที่ไม่ใช่ความลับ ใส่ตรงนี้ได้เลย
   "vars": {
     // กล่องจดหมายที่รับข้อความจากฟอร์มติดต่อและใบสมัครงาน
