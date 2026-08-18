@@ -11,7 +11,6 @@ import "@/app/globals.css";
 import { CartProvider } from "@/context/cart-context";
 import { WishlistProvider } from "@/context/wishlist-context";
 import { ToastProvider } from "@/context/toast-context";
-import { WebAnalytics } from "@/components/site/web-analytics";
 import { company } from "@/lib/content";
 import { routing } from "@/i18n/routing";
 
@@ -72,7 +71,6 @@ export default async function LocaleRootLayout({
             </WishlistProvider>
           </ToastProvider>
         </NextIntlClientProvider>
-        <WebAnalytics />
       </body>
     </html>
   );

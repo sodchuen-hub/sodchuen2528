@@ -118,7 +118,6 @@ Workers & Pages → sodchuen2528 → Settings → Variables and Secrets
 | `RESEND_API_KEY` | resend.com → API Keys → Create API Key |
 
 ส่วน `MAIL_TO` / `MAIL_FROM` ไม่ใช่ความลับ อยู่ใน `vars` ของ `wrangler.jsonc` แล้ว
-และ `NEXT_PUBLIC_CF_BEACON_TOKEN` ต้องมีตั้งแต่ตอน build จึงใส่ใน `.env.local` ไม่ใช่ secret
 
 ตอนพัฒนา ค่าทั้งหมดอ่านจาก `.dev.vars` (ไม่ถูก commit)
 
@@ -133,9 +132,9 @@ Workers แผนฟรีให้ CPU แค่ **10 ms ต่อ request** �
 
 ### สถิติผู้เข้าชม
 
-ใช้ Cloudflare Web Analytics (ฟรี ไม่จำกัด ไม่ใช้คุกกี้) เอา token จาก Cloudflare Dashboard →
-Analytics & Logs → Web Analytics แล้วตั้ง `NEXT_PUBLIC_CF_BEACON_TOKEN`
-ถ้าไม่ตั้ง คอมโพเนนต์ `WebAnalytics` จะไม่ render อะไรเลย
+ใช้ Cloudflare Web Analytics (ฟรี ไม่จำกัด ไม่ใช้คุกกี้) **ไม่ต้องแก้โค้ดอะไรเลย** —
+เพราะโดเมนอยู่บน Cloudflare และ proxied อยู่แล้ว Cloudflare จึงแทรกสคริปต์ beacon
+ให้เองอัตโนมัติตอนส่งหน้าเว็บออกไป ดูข้อมูลได้ที่ Dashboard → Analytics → Web Analytics
 
 ## หมายเหตุสำคัญ
 
