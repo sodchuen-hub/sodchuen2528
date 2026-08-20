@@ -13,23 +13,27 @@ import {
   EDUCATION_LEVELS,
   EXPERIENCE_LEVELS,
   RESUME_ACCEPT,
-  RESUME_EMBED_MAX_BYTES,
   RESUME_MAX_BYTES,
   createApplicationSchema,
   educationLabels,
   experienceLabels,
+  formatFileSize,
   pickLabel,
 } from "@/lib/application-schema";
-import {
-  addApplication,
-  formatFileSize,
-  generateApplicationId,
-  readFileAsDataUrl,
-} from "@/lib/application-storage";
 import { Link } from "@/i18n/navigation";
 import { getJobTitleTh, jobs } from "@/lib/jobs";
-import { ApplicationResume } from "@/lib/types";
 import { t } from "@/lib/ui";
+
+/**
+ * ใบสมัครงานถูกเก็บที่ระบบ HR ไม่ใช่ที่ร้านค้า
+ *
+ * เดิมใบสมัครถูกเก็บไว้ใน localStorage ของเครื่องที่กดส่ง แปลว่าฝ่ายบุคคล
+ * มองไม่เห็นเลย เห็นได้เฉพาะจากอีเมลแจ้งเตือน ตอนนี้ปลายทางคือฐานข้อมูล
+ * ของ HR ซึ่งเป็นที่เดียวกับที่ฝ่ายบุคคลใช้ทำงานอยู่แล้ว
+ */
+const APPLICATIONS_ENDPOINT =
+  process.env.NEXT_PUBLIC_HR_APPLICATIONS_URL ??
+  "https://hr-line-assistant.vercel.app/api/applications";
 
 export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string }) {
   const locale = useLocale();
@@ -90,12 +94,11 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
     }
     setSendError(null);
 
-    const applicationId = generateApplicationId();
-
-    // ส่งใบสมัครถึงฝ่ายบุคคลก่อน ถ้าอีเมลไม่ออก ก็ไม่ควรบอกผู้สมัครว่าส่งสำเร็จ
     const payload = new FormData();
-    payload.set("applicationId", applicationId);
     payload.set("jobSlug", data.jobSlug);
+    // ชื่อตำแหน่งเดินทางไปกับใบสมัคร เพราะประกาศงานอาจถูกแก้หรือถอดออก
+    // ภายหลัง แล้วใบสมัครเก่าจะเหลือแต่ slug ที่ไม่มีใครแปลได้อีก
+    payload.set("jobTitle", getJobTitleTh(data.jobSlug));
     payload.set("fullName", data.fullName);
     payload.set("email", data.email);
     payload.set("phone", data.phone);
@@ -109,9 +112,15 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
     payload.set("consent", String(data.consent));
     payload.set("resume", resume);
 
+    let reference: string;
     try {
-      const response = await fetch("/api/applications", { method: "POST", body: payload });
-      if (!response.ok) {
+      const response = await fetch(APPLICATIONS_ENDPOINT, { method: "POST", body: payload });
+      const body = (await response.json().catch(() => null)) as
+        | { ok: true; reference: string }
+        | { ok: false; message?: string }
+        | null;
+
+      if (!response.ok || !body?.ok) {
         setSendError(
           response.status === 429
             ? t(locale, "applyForm", "sendErrorRateLimited")
@@ -119,43 +128,13 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
         );
         return;
       }
+      reference = body.reference;
     } catch {
       setSendError(t(locale, "applyForm", "sendErrorBody"));
       return;
     }
 
-    // Files above the embed limit would blow past the localStorage quota, so we
-    // keep only their metadata. Anything smaller is stored inline as a data URL
-    // so the admin screen can actually open the CV.
-    let resumeRecord: ApplicationResume = { name: resume.name, size: resume.size, type: resume.type };
-    if (resume.size <= RESUME_EMBED_MAX_BYTES) {
-      try {
-        resumeRecord = { ...resumeRecord, dataUrl: await readFileAsDataUrl(resume) };
-      } catch {
-        /* keep metadata only */
-      }
-    }
-
-    const saved = addApplication({
-      id: applicationId,
-      jobSlug: data.jobSlug,
-      jobTitle: getJobTitleTh(data.jobSlug),
-      fullName: data.fullName,
-      email: data.email,
-      phone: data.phone,
-      province: data.province,
-      education: data.education,
-      experience: data.experience,
-      expectedSalary: data.expectedSalary,
-      availableFrom: data.availableFrom,
-      portfolio: data.portfolio ?? "",
-      coverLetter: data.coverLetter,
-      resume: resumeRecord,
-      status: "ใหม่",
-      submittedAt: new Date().toISOString(),
-    });
-
-    setSubmittedId(saved.id);
+    setSubmittedId(reference);
     reset({ jobSlug: defaultJobSlug, education: "bachelor", experience: "1-3", portfolio: "", consent: false as unknown as true });
     clearFile();
   };
@@ -295,7 +274,6 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
               <span className="block truncate text-sm font-medium text-ink-900">{resume.name}</span>
               <span className="block text-xs text-ink-500">
                 {formatFileSize(resume.size)}
-                {resume.size > RESUME_EMBED_MAX_BYTES && ` · ${t(locale, "applyForm", "resumeTooBigToStore")}`}
               </span>
             </span>
             <button

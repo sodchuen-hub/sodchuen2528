@@ -87,36 +87,6 @@ export type JobOpening = {
   benefitsEn: string[];
 };
 
-export type ApplicationStatus = "ใหม่" | "นัดสัมภาษณ์" | "ผ่าน" | "ไม่ผ่าน";
-
-export type ApplicationResume = {
-  name: string;
-  size: number;
-  type: string;
-  /** base64 data URL — omitted when the file was too large to keep in browser storage. */
-  dataUrl?: string;
-};
-
-export type JobApplication = {
-  id: string;
-  jobSlug: string;
-  /** Thai job title captured at submit time so the admin table stays readable. */
-  jobTitle: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  province: string;
-  education: string;
-  experience: string;
-  expectedSalary: string;
-  availableFrom: string;
-  portfolio: string;
-  coverLetter: string;
-  resume: ApplicationResume | null;
-  status: ApplicationStatus;
-  submittedAt: string; // ISO timestamp
-};
-
 export type AdminCustomer = {
   id: string;
   name: string;

@@ -397,7 +397,6 @@ const th = {
     resumeErrorType: "รองรับเฉพาะไฟล์ PDF เท่านั้น",
     resumeErrorSize: "ไฟล์มีขนาดใหญ่เกิน 3 MB",
     resumeRequired: "กรุณาแนบเรซูเม่ในรูปแบบ PDF",
-    resumeTooBigToStore: "ไฟล์ใหญ่เกิน 2 MB จะบันทึกเฉพาะชื่อไฟล์ไว้ให้ฝ่ายบุคคล",
     consent: "ข้าพเจ้ายินยอมให้บริษัท สดชื่น2528 จำกัด เก็บและใช้ข้อมูลในใบสมัครนี้เพื่อการพิจารณารับเข้าทำงาน",
     consentPolicyLink: "อ่านนโยบายความเป็นส่วนตัว",
     demoNote:
@@ -817,7 +816,6 @@ const en: typeof th = {
     resumeErrorType: "Only PDF files are supported",
     resumeErrorSize: "This file is larger than 3 MB",
     resumeRequired: "Please attach your resume as a PDF",
-    resumeTooBigToStore: "Files over 2 MB are recorded by name only for the HR team",
     consent: "I consent to SODCHUEN 2528 CO., LTD. collecting and using the information in this application to assess my candidacy.",
     consentPolicyLink: "Read our privacy policy",
     demoNote:

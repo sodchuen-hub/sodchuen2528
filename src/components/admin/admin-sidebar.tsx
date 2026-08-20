@@ -9,7 +9,6 @@ import {
   Package,
   Boxes,
   BarChart3,
-  BriefcaseBusiness,
   Settings,
   ArrowLeft,
   LogOut,
@@ -24,7 +23,6 @@ const NAV = [
   { href: "/admin/customers", label: "ลูกค้า", icon: Users },
   { href: "/admin/products", label: "สินค้า", icon: Package },
   { href: "/admin/inventory", label: "คลังสินค้า", icon: Boxes },
-  { href: "/admin/applications", label: "ใบสมัครงาน", icon: BriefcaseBusiness },
   { href: "/admin/analytics", label: "วิเคราะห์ข้อมูล", icon: BarChart3 },
   { href: "/admin/settings", label: "ตั้งค่า", icon: Settings },
 ];
