@@ -18,7 +18,7 @@ export default function AdminOrdersPage() {
   return (
     <div>
       <AdminTopbar title="คำสั่งซื้อ" description={`ทั้งหมด ${adminOrders.length} คำสั่งซื้อ`} />
-      <div className="p-6 lg:p-8">
+      <div className="p-4 sm:p-6 lg:p-8">
         <div className="mb-5 flex items-center justify-between">
           <Select value={status} onChange={(e) => setStatus(e.target.value)} className="w-52" aria-label="กรองตามสถานะ">
             {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}

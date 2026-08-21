@@ -31,9 +31,9 @@ export default function AdminSettingsPage() {
   return (
     <div>
       <AdminTopbar title="ตั้งค่า" description="จัดการข้อมูลร้านค้าและการแจ้งเตือน (UI ตัวอย่าง ไม่เชื่อมต่อระบบจริง)" />
-      <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-2 lg:p-8">
+      <div className="grid grid-cols-1 gap-6 p-4 sm:p-6 lg:grid-cols-2 lg:p-8">
         <div className="space-y-6">
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <h2 className="font-semibold text-ink-900">ข้อมูลร้านค้า</h2>
             <div className="mt-5 space-y-4">
               <div>
@@ -55,9 +55,9 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <h2 className="font-semibold text-ink-900">ค่าจัดส่ง</h2>
-            <div className="mt-5 grid grid-cols-2 gap-4">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <Label htmlFor="s-shipfee">ค่าส่งมาตรฐาน (บาท)</Label>
                 <Input id="s-shipfee" type="number" defaultValue={50} />
@@ -71,7 +71,7 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <h2 className="font-semibold text-ink-900">การแจ้งเตือน</h2>
             <div className="mt-2 divide-y divide-border">
               <Toggle label="แจ้งเตือนคำสั่งซื้อใหม่" desc="รับอีเมลทันทีเมื่อมีคำสั่งซื้อเข้ามา" defaultChecked />
@@ -81,7 +81,7 @@ export default function AdminSettingsPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
             <h2 className="font-semibold text-ink-900">การชำระเงิน</h2>
             <div className="mt-2 divide-y divide-border">
               <Toggle label="บัตรเครดิต/เดบิต" desc="เปิดใช้งานการชำระผ่านบัตร" defaultChecked />

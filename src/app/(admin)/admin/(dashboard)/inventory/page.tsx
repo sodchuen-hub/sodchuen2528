@@ -14,7 +14,7 @@ export default function AdminInventoryPage() {
   return (
     <div>
       <AdminTopbar title="คลังสินค้า" description="ตรวจสอบระดับสต็อกสินค้าคงเหลือ" />
-      <div className="space-y-6 p-6 lg:p-8">
+      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
         {lowStock.length > 0 && (
           <div className="flex items-center gap-3 rounded-2xl border border-warning/30 bg-warning-bg px-5 py-4 text-sm text-warning">
             <AlertTriangle className="h-5 w-5 shrink-0" />

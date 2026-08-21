@@ -9,7 +9,7 @@ export default function AdminAnalyticsPage() {
   return (
     <div>
       <AdminTopbar title="วิเคราะห์ข้อมูล" description="ภาพรวมประสิทธิภาพการขายเชิงลึก" />
-      <div className="space-y-6 p-6 lg:p-8">
+      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <StatCard label="มูลค่าคำสั่งซื้อเฉลี่ย" value={formatTHB(adminStats.avgOrderValue)} icon="Receipt" change={{ value: "+3.2%", positive: true }} />
           <StatCard label="คำสั่งซื้อรอดำเนินการ" value={formatNumber(adminStats.ordersPending)} icon="Clock3" />

@@ -14,7 +14,7 @@ export default function AdminCustomersPage() {
   return (
     <div>
       <AdminTopbar title="ลูกค้า" description={`ฐานลูกค้าทั้งหมด ${adminCustomers.length} ราย`} />
-      <div className="p-6 lg:p-8">
+      <div className="p-4 sm:p-6 lg:p-8">
         <Table>
           <Thead>
             <tr>

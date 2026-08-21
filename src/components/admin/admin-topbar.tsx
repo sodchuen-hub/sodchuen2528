@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 
 export function AdminTopbar({ title, description }: { title: string; description?: string }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border bg-surface/90 px-6 py-5 backdrop-blur sm:flex-row sm:items-center sm:justify-between lg:px-8">
+    <div className="flex flex-col gap-4 border-b border-border bg-surface/90 px-4 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5 lg:px-8">
       <div>
         <h1 className="text-xl font-semibold text-ink-900">{title}</h1>
         {description && <p className="mt-0.5 text-sm text-ink-500">{description}</p>}

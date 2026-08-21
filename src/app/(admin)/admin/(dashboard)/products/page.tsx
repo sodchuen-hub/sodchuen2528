@@ -10,7 +10,7 @@ export default function AdminProductsPage() {
   return (
     <div>
       <AdminTopbar title="สินค้า" description={`สินค้าในระบบทั้งหมด ${products.length} รายการ`} />
-      <div className="p-6 lg:p-8">
+      <div className="p-4 sm:p-6 lg:p-8">
         <div className="mb-5 flex justify-end">
           <Button size="sm"><Plus className="h-4 w-4" /> เพิ่มสินค้าใหม่</Button>
         </div>

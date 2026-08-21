@@ -13,7 +13,7 @@ export default function AdminDashboardPage() {
     <div>
       <AdminTopbar title="แดชบอร์ด" description="ภาพรวมยอดขายและกิจกรรมล่าสุดของร้าน" />
 
-      <div className="space-y-6 p-6 lg:p-8">
+      <div className="space-y-6 p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard label="ยอดขายวันนี้" value={formatTHB(adminStats.revenueToday)} change={{ value: "+12.4%", positive: true }} icon="DollarSign" />
           <StatCard label="ยอดขายเดือนนี้" value={formatTHB(adminStats.revenueThisMonth)} change={{ value: "+8.1%", positive: true }} icon="TrendingUp" />
