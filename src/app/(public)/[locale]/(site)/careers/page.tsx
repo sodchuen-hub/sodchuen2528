@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/reveal";
 import { JobList } from "@/components/site/job-list";
 import { Icon } from "@/lib/icon-map";
 import { company } from "@/lib/content";
-import { jobs, localizeJob, totalOpenings } from "@/lib/jobs";
+import { countOpenings, fetchJobs, localizeJob } from "@/lib/jobs";
 import { t } from "@/lib/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -21,11 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CareersPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const jobs = await fetchJobs();
   const localized = jobs.map((job) => localizeJob(job, locale));
 
   const stats = [
     { value: String(jobs.length), label: t(locale, "careersPage", "statOpenings"), unit: "" },
-    { value: String(totalOpenings), label: t(locale, "careersPage", "statSeats"), unit: t(locale, "careersPage", "seatsUnit") },
+    { value: String(countOpenings(jobs)), label: t(locale, "careersPage", "statSeats"), unit: t(locale, "careersPage", "seatsUnit") },
     { value: "80+", label: t(locale, "careersPage", "statTeam"), unit: t(locale, "careersPage", "peopleUnit") },
   ];
 

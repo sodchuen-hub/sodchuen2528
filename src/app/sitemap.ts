@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
-import { jobs } from "@/lib/jobs";
+import { fetchJobs } from "@/lib/jobs";
 
 const BASE_URL = "https://www.sodchuen2528shop.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/about",
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const careerRoutes = jobs.map((job) => ({
+  const careerRoutes = (await fetchJobs()).map((job) => ({
     url: `${BASE_URL}/careers/${job.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

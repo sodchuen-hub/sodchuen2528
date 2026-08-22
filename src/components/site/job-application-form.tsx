@@ -21,7 +21,7 @@ import {
   pickLabel,
 } from "@/lib/application-schema";
 import { Link } from "@/i18n/navigation";
-import { getJobTitleTh, jobs } from "@/lib/jobs";
+
 import { t } from "@/lib/ui";
 
 /**
@@ -35,7 +35,21 @@ const APPLICATIONS_ENDPOINT =
   process.env.NEXT_PUBLIC_HR_APPLICATIONS_URL ??
   "https://hr-line-assistant.vercel.app/api/applications";
 
-export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string }) {
+/**
+ * The position list is passed in, not imported.
+ *
+ * Openings live in the HR system now, and this is a client component — it
+ * cannot fetch them without shipping the endpoint to the browser and adding a
+ * round trip the page has already made. The server page has the list; handing
+ * it down keeps one source and one request.
+ */
+export function JobApplicationForm({
+  defaultJobSlug,
+  positions,
+}: {
+  defaultJobSlug: string;
+  positions: Array<{ slug: string; title: string; titleEn: string }>;
+}) {
   const locale = useLocale();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [resume, setResume] = React.useState<File | null>(null);
@@ -59,7 +73,7 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
     },
   });
 
-  const positionOptions = jobs.map((job) => ({
+  const positionOptions = positions.map((job) => ({
     value: job.slug,
     label: locale === "en" ? job.titleEn : job.title,
   }));
@@ -98,7 +112,10 @@ export function JobApplicationForm({ defaultJobSlug }: { defaultJobSlug: string 
     payload.set("jobSlug", data.jobSlug);
     // ชื่อตำแหน่งเดินทางไปกับใบสมัคร เพราะประกาศงานอาจถูกแก้หรือถอดออก
     // ภายหลัง แล้วใบสมัครเก่าจะเหลือแต่ slug ที่ไม่มีใครแปลได้อีก
-    payload.set("jobTitle", getJobTitleTh(data.jobSlug));
+    payload.set(
+      "jobTitle",
+      positions.find((job) => job.slug === data.jobSlug)?.title ?? data.jobSlug,
+    );
     payload.set("fullName", data.fullName);
     payload.set("email", data.email);
     payload.set("phone", data.phone);

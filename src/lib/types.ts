@@ -67,7 +67,9 @@ export type JobOpening = {
   slug: string;
   title: string;
   titleEn: string;
-  department: JobDepartment;
+  /** Free text from the HR admin — not a fixed set, so new departments work. */
+  department: string;
+  departmentEn: string;
   type: JobType;
   icon: string; // lucide icon name
   location: string;

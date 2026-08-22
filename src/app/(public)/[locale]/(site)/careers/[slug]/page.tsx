@@ -9,18 +9,18 @@ import { Reveal } from "@/components/site/reveal";
 import { JobApplicationForm } from "@/components/site/job-application-form";
 import { Icon } from "@/lib/icon-map";
 import { company } from "@/lib/content";
-import { formatJobDate, getJob, jobs, localizeJob } from "@/lib/jobs";
+import { fetchJobs, formatJobDate, getJob, localizeJob } from "@/lib/jobs";
 import { format, t } from "@/lib/ui";
 
 type Params = Promise<{ slug: string; locale: string }>;
 
-export function generateStaticParams() {
-  return jobs.map((job) => ({ slug: job.slug }));
+export async function generateStaticParams() {
+  return (await fetchJobs()).map((job) => ({ slug: job.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug, locale } = await params;
-  const job = getJob(slug);
+  const job = await getJob(slug);
   if (!job) return {};
   const localized = localizeJob(job, locale);
   return {
@@ -33,11 +33,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function JobDetailPage({ params }: { params: Params }) {
   const { slug, locale } = await params;
   setRequestLocale(locale);
-  const found = getJob(slug);
+  const all = await fetchJobs();
+  const found = all.find((job) => job.slug === slug);
   if (!found) notFound();
 
   const job = localizeJob(found, locale);
-  const others = jobs.filter((other) => other.slug !== slug).slice(0, 3).map((other) => localizeJob(other, locale));
+  const others = all
+    .filter((other) => other.slug !== slug)
+    .slice(0, 3)
+    .map((other) => localizeJob(other, locale));
 
   const facts = [
     { icon: MapPin, label: t(locale, "jobDetail", "locationLabel"), value: job.location },
@@ -147,7 +151,14 @@ export default async function JobDetailPage({ params }: { params: Params }) {
               <h2 className="text-lg font-semibold text-ink-900">{t(locale, "jobDetail", "applyTitle")}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{t(locale, "jobDetail", "applySubtitle")}</p>
               <div className="mt-6">
-                <JobApplicationForm defaultJobSlug={job.slug} />
+                <JobApplicationForm
+                  defaultJobSlug={job.slug}
+                  positions={all.map((item) => ({
+                    slug: item.slug,
+                    title: item.title,
+                    titleEn: item.titleEn,
+                  }))}
+                />
               </div>
             </div>
           </div>
