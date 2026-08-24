@@ -66,27 +66,19 @@ export type JobType = "full-time" | "part-time" | "contract" | "internship";
 export type JobOpening = {
   slug: string;
   title: string;
-  titleEn: string;
   /** Free text from the HR admin — not a fixed set, so new departments work. */
   department: string;
-  departmentEn: string;
   type: JobType;
   icon: string; // lucide icon name
   location: string;
-  locationEn: string;
   salary: string;
-  salaryEn: string;
   openings: number;
   postedAt: string; // ISO date
   featured?: boolean;
   summary: string;
-  summaryEn: string;
   responsibilities: string[];
-  responsibilitiesEn: string[];
   qualifications: string[];
-  qualificationsEn: string[];
   benefits: string[];
-  benefitsEn: string[];
 };
 
 export type AdminCustomer = {

@@ -48,7 +48,7 @@ export function JobApplicationForm({
   positions,
 }: {
   defaultJobSlug: string;
-  positions: Array<{ slug: string; title: string; titleEn: string }>;
+  positions: Array<{ slug: string; title: string }>;
 }) {
   const locale = useLocale();
   const fileInputRef = React.useRef<HTMLInputElement>(null);
@@ -73,10 +73,8 @@ export function JobApplicationForm({
     },
   });
 
-  const positionOptions = positions.map((job) => ({
-    value: job.slug,
-    label: locale === "en" ? job.titleEn : job.title,
-  }));
+  // Thai titles in both locales — the postings themselves are Thai only.
+  const positionOptions = positions.map((job) => ({ value: job.slug, label: job.title }));
 
   function onPickFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;

@@ -48,22 +48,15 @@ export async function fetchJobs(): Promise<JobOpening[]> {
 interface HrJob {
   slug: string;
   title: string;
-  titleEn: string | null;
   department: string | null;
   employmentType: string;
   location: string | null;
-  locationEn: string | null;
   salary: string | null;
-  salaryEn: string | null;
   openings: number;
   summary: string | null;
-  summaryEn: string | null;
   responsibilities: string[];
-  responsibilitiesEn: string[];
   qualifications: string[];
-  qualificationsEn: string[];
   benefits: string[];
-  benefitsEn: string[];
   icon: string | null;
   isFeatured: boolean;
   postedAt: string;
@@ -79,31 +72,18 @@ function toJobOpening(job: HrJob): JobOpening {
   return {
     slug: job.slug,
     title: job.title,
-    // English is optional in the admin, because HR writes Thai first and a
-    // posting should not be blocked on a translation. Falling back to the Thai
-    // title is better than an English page with a blank heading.
-    titleEn: job.titleEn || job.title,
     department: job.department ?? "",
-    departmentEn: job.department ?? "",
     type,
     icon: job.icon || "Briefcase",
     location: job.location ?? "",
-    locationEn: job.locationEn || job.location || "",
     salary: job.salary ?? "",
-    salaryEn: job.salaryEn || job.salary || "",
     openings: job.openings,
     postedAt: job.postedAt,
     featured: job.isFeatured,
     summary: job.summary ?? "",
-    summaryEn: job.summaryEn || job.summary || "",
     responsibilities: job.responsibilities,
-    responsibilitiesEn: job.responsibilitiesEn.length
-      ? job.responsibilitiesEn
-      : job.responsibilities,
     qualifications: job.qualifications,
-    qualificationsEn: job.qualificationsEn.length ? job.qualificationsEn : job.qualifications,
     benefits: job.benefits,
-    benefitsEn: job.benefitsEn.length ? job.benefitsEn : job.benefits,
   };
 }
 
@@ -127,30 +107,34 @@ export type LocalizedJob = {
   benefits: string[];
 };
 
+/**
+ * Job content is Thai in both locales.
+ *
+ * The postings no longer carry an English version — the company hires locally
+ * and the applications arrive in Thai. The surrounding page keeps its
+ * translations, so an English reader still gets "Location", "Salary" and
+ * "Apply" around a Thai advert, which is more use to them than nothing.
+ */
 export function localizeJob(job: JobOpening, locale: string): LocalizedJob {
   const en = locale === "en";
   return {
     slug: job.slug,
-    title: en ? job.titleEn : job.title,
+    title: job.title,
     department: job.department,
-    // Free text from the admin rather than a fixed enum: HR adds departments
-    // nobody thought of when this was written, and a missing key here used to
-    // throw rather than degrade.
     departmentLabel:
-      departmentLabels[job.department as JobDepartment]?.[en ? "en" : "th"] ??
-      (en ? job.departmentEn || job.department : job.department),
+      departmentLabels[job.department as JobDepartment]?.[en ? "en" : "th"] ?? job.department,
     type: job.type,
     typeLabel: en ? jobTypeLabels[job.type].en : jobTypeLabels[job.type].th,
     icon: job.icon,
-    location: en ? job.locationEn : job.location,
-    salary: en ? job.salaryEn : job.salary,
+    location: job.location,
+    salary: job.salary,
     openings: job.openings,
     postedAt: job.postedAt,
     featured: Boolean(job.featured),
-    summary: en ? job.summaryEn : job.summary,
-    responsibilities: en ? job.responsibilitiesEn : job.responsibilities,
-    qualifications: en ? job.qualificationsEn : job.qualifications,
-    benefits: en ? job.benefitsEn : job.benefits,
+    summary: job.summary,
+    responsibilities: job.responsibilities,
+    qualifications: job.qualifications,
+    benefits: job.benefits,
   };
 }
 

@@ -153,11 +153,7 @@ export default async function JobDetailPage({ params }: { params: Params }) {
               <div className="mt-6">
                 <JobApplicationForm
                   defaultJobSlug={job.slug}
-                  positions={all.map((item) => ({
-                    slug: item.slug,
-                    title: item.title,
-                    titleEn: item.titleEn,
-                  }))}
+                  positions={all.map((item) => ({ slug: item.slug, title: item.title }))}
                 />
               </div>
             </div>
